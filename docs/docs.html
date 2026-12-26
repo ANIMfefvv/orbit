@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-lang="zh">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>文档 — Orbit 轨道</title>
+  <meta name="description" content="Orbit 轨道使用文档：快速开始、加速模式、根证书与安全、线路管理、本机 API、数据目录、源码构建与常见问题。">
+  <meta name="theme-color" content="#5B6CF9">
+  <link rel="icon" type="image/png" href="assets/img/screenshots/app-icon.png">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <script src="assets/js/site.js"></script>
+</head>
+<body>
+
+<header class="nav">
+  <div class="nav-inner">
+    <a class="brand" href="index.html"><img src="assets/img/screenshots/app-icon.png" alt="Orbit"><span>Orbit 轨道</span></a>
+    <nav class="nav-links" aria-label="主导航">
+      <a href="index.html"><span class="zh">首页</span><span class="en">Home</span></a>
+      <a href="features.html"><span class="zh">功能</span><span class="en">Features</span></a>
+      <a href="download.html"><span class="zh">下载</span><span class="en">Download</span></a>
+      <a href="changelog.html"><span class="zh">更新日志</span><span class="en">Changelog</span></a>
+      <a href="docs.html"><span class="zh">文档</span><span class="en">Docs</span></a>
+      <a href="https://github.com/ANIM/orbit" target="_blank" rel="noopener">GitHub</a>
+    </nav>
+    <div class="nav-tools">
+      <button class="pill-btn" type="button" data-toggle-lang aria-label="Switch language">EN</button>
+      <button class="pill-btn" type="button" data-toggle-theme aria-label="Toggle theme"></button>
+    </div>
+  </div>
+</header>
+
+<main>
+
+  <section class="section tight">
+    <div class="container reveal">
+      <p class="eyebrow"><span class="zh">文档 · v0.1.0</span><span class="en">Documentation · v0.1.0</span></p>
+      <h1 style="font-size: clamp(38px, 5vw, 56px);"><span class="zh">使用文档</span><span class="en">User guide</span></h1>
+      <p class="lead" style="max-width:680px;"><span class="zh">从第一次点开到深入本机 API，你需要知道的都在这一页。</span><span class="en">From your very first click to the local API — everything you need is on this page.</span></p>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top: 12px; padding-bottom: 96px;">
+    <div class="container doc-grid">
+
+      <aside class="toc reveal" aria-label="目录">
+        <a href="#start"><span class="zh">1 · 快速开始</span><span class="en">1 · Quick start</span></a>
+        <a href="#modes"><span class="zh">2 · 加速模式怎么选</span><span class="en">2 · Choosing a mode</span></a>
+        <a href="#cert"><span class="zh">3 · 根证书与安全</span><span class="en">3 · Certificate &amp; security</span></a>
+        <a href="#lines"><span class="zh">4 · 线路管理</span><span class="en">4 · Managing lines</span></a>
+        <a href="#pet"><span class="zh">5 · 星灵桌宠</span><span class="en">5 · The star-spirit pet</span></a>
+        <a href="#tools"><span class="zh">6 · 成就与小工具</span><span class="en">6 · Achievements &amp; tools</span></a>
+        <a href="#api"><span class="zh">7 · 本机 API</span><span class="en">7 · Local API</span></a>
+        <a href="#data"><span class="zh">8 · 数据目录与日志</span><span class="en">8 · Data &amp; logs</span></a>
+        <a href="#build"><span class="zh">9 · 源码构建与仓库结构</span><span class="en">9 · Building &amp; repo layout</span></a>
+        <a href="#faq"><span class="zh">10 · 常见问题排查</span><span class="en">10 · Troubleshooting</span></a>
+      </aside>
+
+      <div class="doc-body">
+
+        <h2 id="start"><span class="zh">1 · 快速开始</span><span class="en">1 · Quick start</span></h2>
+        <p><span class="zh">安装完成后启动 Orbit，你会看到一张「首页」卡片：中间是圆形加速按钮，右侧是本次运行统计和当前最快线路。</span><span class="en">After installing, launch Orbit. The Home page shows a big circular button in the middle, with live session stats and the fastest line on the right.</span></p>
+        <ol>
+          <li><span class="zh">点击圆形按钮即可启动加速（首次默认「自动选择」模式）。</span><span class="en">Click the big button to start (Auto mode on first run).</span></li>
+          <li><span class="zh">状态变为「加速中」后，打开 GitHub 正常使用即可；线路失效时 Orbit 会自动换到最快的可用线路。</span><span class="en">Once it says Accelerating, just use GitHub. If a line fails, Orbit moves to the fastest healthy one automatically.</span></li>
+          <li><span class="zh">再次点击按钮即停止，系统会还原到加速前的设置。</span><span class="en">Click again to stop; everything is restored to its pre-acceleration state.</span></li>
+          <li><span class="zh">关闭窗口只是缩进系统托盘；右键托盘图标选择「退出 Orbit」才会真正退出。</span><span class="en">Closing the window just tucks Orbit into the tray. Quit from the tray icon's right-click menu to really exit.</span></li>
+        </ol>
+        <div class="callout"><span class="zh">小提示：启动参数加 <code>--hidden</code> 时只驻留托盘与桌宠，不开主窗口——开机自启就是这样运行的。</span><span class="en">Tip: pass <code>--hidden</code> to stay in the tray with only the pet showing — that's how autostart launches it.</span></div>
+
+        <h2 id="modes"><span class="zh">2 · 加速模式怎么选</span><span class="en">2 · Choosing a mode</span></h2>
+        <p><span class="zh">在「设置 → 加速模式」中可以随时切换。切换时若正在加速，Orbit 会自动按新模式重启加速。</span><span class="en">Switch anytime in Settings → Acceleration mode. If acceleration is running, Orbit restarts it with the new mode.</span></p>
+        <div class="card">
+          <p><b><span class="zh">自动选择（推荐）</span><span class="en">Auto (recommended)</span></b> —— <span class="zh">条件允许（管理员 + 根证书已信任）时用 hosts 模式，否则用 PAC 模式。不折腾，大多数人用它就好。</span><span class="en">Uses hosts when possible (admin + trusted root), otherwise PAC. Zero fuss — the right choice for most people.</span></p>
+        </div>
+        <div class="card">
+          <p><b>PAC</b> —— <span class="zh">不需要管理员权限，浏览器访问 GitHub 域名时自动走本机代理；适合大多数普通用户。</span><span class="en">No admin needed; browsers route GitHub domains through the local proxy. Great for standard users.</span></p>
+        </div>
+        <div class="card">
+          <p><b><span class="zh">系统代理</span><span class="en">System proxy</span></b> —— <span class="zh">让所有遵循系统代理的程序（git、包管理器等）都走 Orbit；不遵循系统代理的程序不受影响。</span><span class="en">Routes every app that honours the system proxy (git, package managers…) through Orbit; apps that ignore it are unaffected.</span></p>
+        </div>
+        <div class="card">
+          <p><b>hosts</b> —— <span class="zh">最彻底：GitHub 域名直接解析到本机，由 Orbit 监听 443/80 转发。需要管理员权限，并且要求根证书已信任。</span><span class="en">The most thorough: GitHub domains resolve to localhost and Orbit accepts 443/80. Needs admin rights and a trusted root certificate.</span></p>
+        </div>
+        <div class="card">
+          <p><b>DNS</b> —— <span class="zh">把网卡 DNS 改为 Orbit 内置的本地解析器（127.0.0.1），只在解析 GitHub 域名时返回本机地址。同样需要管理员权限与已信任证书。</span><span class="en">Points adapter DNS at Orbit's built-in resolver (127.0.0.1), which returns localhost only for GitHub domains. Also needs admin + trusted cert.</span></p>
+        </div>
+        <div class="card">
+          <p><b><span class="zh">本机正向代理</span><span class="en">Local forward proxy</span></b> —— <span class="zh">只在 127.0.0.1:38457 提供 HTTP 代理，不改任何系统设置；适合给单独的软件（如 git config、浏览器插件）手动填代理。</span><span class="en">Serves an HTTP proxy on 127.0.0.1:38457 without touching system settings — for apps where you set the proxy by hand (git config, browser extensions).</span></p>
+        </div>
+
+        <h2 id="cert"><span class="zh">3 · 根证书与安全</span><span class="en">3 · Certificate &amp; security</span></h2>
+        <p><span class="zh">Orbit 第一次启动时会在本地生成一张名为 <code>CN=Orbit</code> 的根证书，保存在数据目录的 <code>cacert/</code> 下。它只用于为自己转发的 GitHub 域名签发临时证书。</span><span class="en">On first launch Orbit creates a local root certificate named <code>CN=Orbit</code> in the data folder's <code>cacert/</code>. It is only used to sign short-lived certificates for the GitHub domains Orbit relays.</span></p>
+        <ul>
+          <li><span class="zh"><b>未信任时</b>：Orbit 对 HTTPS 只做原始 TCP 隧道透传（不解密、不修改内容），PAC / 系统代理 / 正向代理照常可用。</span><span class="en"><b>Untrusted</b>: Orbit only tunnels raw TCP for HTTPS (no decryption, no modification). PAC / system proxy / forward proxy keep working.</span></li>
+          <li><span class="zh"><b>已信任后</b>：启用完整加速（MITM），并解锁 hosts / DNS 模式。</span><span class="en"><b>Trusted</b>: full acceleration (MITM) turns on and hosts / DNS modes unlock.</span></li>
+          <li><span class="zh"><b>安装</b>：设置 → 证书与安全 → 「安装根证书」。普通用户会弹出一次 Windows 安全确认框（询问是否信任 Orbit），点「是」；管理员权限下则直接写入系统受信任根存储。</span><span class="en"><b>Install</b>: Settings → Certificate &amp; Security → Install root certificate. Standard users get one Windows confirmation dialog (trust Orbit?) — click Yes; admins write straight to the trusted root store.</span></li>
+          <li><span class="zh"><b>移除</b>：同一个页面点「移除根证书」即可，按证书指纹精确删除。</span><span class="en"><b>Remove</b>: one click on Remove root certificate — deleted precisely by thumbprint.</span></li>
+        </ul>
+        <div class="callout"><span class="zh">故障保护：无论处于哪种模式，停止加速、正常退出，或者上次异常退出后的下次启动，Orbit 都会把 hosts 区块、PAC 设置、系统代理与 DNS 恢复原样。</span><span class="en">Crash protection: whichever mode you use, stopping, quitting normally, or simply launching again after a crash restores the hosts block, PAC setting, system proxy and DNS.</span></div>
+
+        <h2 id="lines"><span class="zh">4 · 线路管理</span><span class="en">4 · Managing lines</span></h2>
+        <p><span class="zh">「线路」页面列出所有自动发现节点和自定义线路。每条线路右侧显示状态（延迟毫秒 / 超时 / 未测速）、评分条与启停开关。</span><span class="en">The Lines page lists every auto-discovered node and custom line, each with a status (latency / timeout / untested), a score bar and a switch.</span></p>
+        <ul>
+          <li><span class="zh">「自动」标签：由 Orbit 在启动或「立即测速」时自动发现的 CDN 节点。</span><span class="en">"Auto" tag: CDN nodes discovered on start or when you press Probe now.</span></li>
+          <li><span class="zh">「使用中」标签：当前加速正在使用的线路。</span><span class="en">"In use" tag: the line currently carrying your traffic.</span></li>
+          <li><span class="zh">「添加线路」：支持 CDN IP、域名、SOCKS5、HTTP 代理四种类型；自定义线路可删除、可单独停用。</span><span class="en">Add line: CDN IP, domain, SOCKS5 or HTTP proxy; custom lines can be removed or disabled individually.</span></li>
+          <li><span class="zh">「刷新线路间隔」（设置 → 常规）：默认每 30 秒重新测速一次，范围 10–600 秒。</span><span class="en">Probe interval (Settings → General): re-probes every 30 s by default, adjustable 10–600 s.</span></li>
+        </ul>
+
+        <h2 id="pet"><span class="zh">5 · 星灵桌宠</span><span class="en">5 · The star-spirit pet</span></h2>
+        <ul>
+          <li><span class="zh">单击：说一句随机的话，并冒出一个气泡。</span><span class="en">Click: says something and pops a speech bubble.</span></li>
+          <li><span class="zh">双击：打开 Orbit 主界面。</span><span class="en">Double-click: opens Orbit.</span></li>
+          <li><span class="zh">按住拖动：摆到任意位置，下次启动还在原地。</span><span class="en">Drag: put it anywhere; it stays there next time.</span></li>
+          <li><span class="zh">右键：打开主界面、立即加速 / 停止加速、隐藏桌宠、退出 Orbit。</span><span class="en">Right-click: open Orbit, start / stop acceleration, hide the pet, quit Orbit.</span></li>
+          <li><span class="zh">设置 → 桌宠：开关显示、选择小 / 中 / 大尺寸。</span><span class="en">Settings → Pet: show or hide it and pick small / medium / large.</span></li>
+        </ul>
+
+        <h2 id="tools"><span class="zh">6 · 成就与小工具</span><span class="en">6 · Achievements &amp; tools</span></h2>
+        <p><span class="zh">成就共有 32 枚，分为青铜、白银、黄金、钻石四档。它们由以下指标自动累计，不需要任何额外操作：</span><span class="en">There are 32 badges across bronze, silver, gold and diamond. They accumulate automatically from these metrics:</span></p>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th><span class="zh">来源</span><span class="en">Source</span></th><th><span class="zh">指标</span><span class="en">Metrics</span></th></tr></thead>
+            <tbody>
+              <tr><td><span class="zh">加速引擎</span><span class="en">Engine</span></td><td><span class="zh">启动次数、请求数、传输流量、累计加速秒数、测速次数、自定义线路数、凌晨 0–5 点启动（深夜护航）</span><span class="en">Launches, requests, bytes transferred, seconds accelerated, probes, custom lines, launches between 00:00–05:00 (night owl)</span></td></tr>
+              <tr><td><span class="zh">小工具</span><span class="en">Tools</span></td><td><span class="zh">完成番茄钟、创建闹钟、秒表计次、完成倒计时</span><span class="en">Pomodoros finished, alarms created, stopwatch laps, countdowns finished</span></td></tr>
+              <tr><td><span class="zh">星灵桌宠</span><span class="en">Pet</span></td><td><span class="zh">点击次数</span><span class="en">Clicks</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p style="margin-top:14px;"><span class="zh">番茄钟：25 分钟专注、5 分钟短休、15 分钟长休，每完成 4 轮专注自动建议一次长休；到点有钟声提醒与通知。闹钟到点响铃三次并弹通知，闹钟列表保存在本地。<code>tools.json</code> 中「今日完成」在跨天后自动清零，累计数仍保留在成就里。</span><span class="en">Pomodoro: 25-minute focus, 5-minute short break, 15-minute long break, suggesting a long break after every four focus rounds, with a chime and a notice. Alarms ring three times with a notification and persist locally. The "done today" count in <code>tools.json</code> resets at midnight while totals stay in achievements.</span></p>
+
+        <h2 id="api"><span class="zh">7 · 本机 API</span><span class="en">7 · Local API</span></h2>
+        <p><span class="zh">在「设置 → 高级 · 本机 API」里可以启用/关闭，并复制令牌。所有请求都必须带 <code>Authorization: Bearer &lt;token&gt;</code> 请求头。自带一个小脚本（例如桌面小组件、快捷指令、Stream Deck）时非常方便：</span><span class="en">Enable or disable it and copy the token in Settings → Advanced · Local API. Every request must carry <code>Authorization: Bearer &lt;token&gt;</code>. Handy for desktop widgets, shortcuts or a Stream Deck:</span></p>
+<pre><code>TOKEN="粘贴设置页里的 API Token"
+curl -H "Authorization: Bearer $TOKEN" http://127.0.0.1:38458/status
+curl -X POST -H "Authorization: Bearer $TOKEN" http://127.0.0.1:38458/start
+curl -H "Authorization: Bearer $TOKEN" http://127.0.0.1:38458/lines
+curl -H "Authorization: Bearer $TOKEN" http://127.0.0.1:38458/achievements
+curl -H "Authorization: Bearer $TOKEN" http://127.0.0.1:38458/pet</code></pre>
+        <div class="callout"><span class="zh">API 只监听 127.0.0.1，外部网络无法访问；端口可在设置里查看（默认 38458）。</span><span class="en">The API binds 127.0.0.1 only — unreachable from the network. The port (default 38458) is shown in Settings.</span></div>
+
+        <h2 id="data"><span class="zh">8 · 数据目录与日志</span><span class="en">8 · Data &amp; logs</span></h2>
+        <p><span class="zh">源码运行时数据在 <code>v0.1.0/orbit-data/</code>；安装版在程序目录旁的 <code>orbit-data/</code>（也可用环境变量 <code>ORBIT_HOME</code> 指定）。可在「设置 → 关于 → 打开日志目录」直接打开。</span><span class="en">From source, data lives in <code>v0.1.0/orbit-data/</code>; the installed app keeps it in <code>orbit-data/</code> beside the executable (override with the <code>ORBIT_HOME</code> environment variable). Open it from Settings → About → Open data folder.</span></p>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th><span class="zh">文件</span><span class="en">File</span></th><th><span class="zh">内容</span><span class="en">Contents</span></th></tr></thead>
+            <tbody>
+              <tr><td><code>settings.json</code></td><td><span class="zh">全部设置：模式、主题、桌宠、窗口位置、自定义线路、API 令牌等</span><span class="en">All settings: mode, theme, pet, window geometry, custom lines, API token…</span></td></tr>
+              <tr><td><code>achiev_state.json</code></td><td><span class="zh">成就指标与解锁时间</span><span class="en">Achievement metrics and unlock times</span></td></tr>
+              <tr><td><code>tools.json</code></td><td><span class="zh">今日番茄钟完成数、闹钟列表</span><span class="en">Pomodoros done today, alarm list</span></td></tr>
+              <tr><td><code>cacert/</code></td><td><span class="zh">本地根证书与私钥（仅本机使用）</span><span class="en">Local root certificate and key (kept on this machine)</span></td></tr>
+              <tr><td><code>orbit.log</code></td><td><span class="zh">运行日志（自动轮转，排查问题先看它）</span><span class="en">Run log (auto-rotated; first stop when troubleshooting)</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2 id="build"><span class="zh">9 · 源码构建与仓库结构</span><span class="en">9 · Building &amp; repo layout</span></h2>
+<pre><code>orbit/
+├── README.md / README.en.md / LICENSE / CHANGELOG.md
+├── .github/workflows/build.yml      # 自检 + 三端构建 + Release 发布
+├── docs/                            # 本官网（GitHub Pages）
+└── v0.1.0/                          # 每个版本一个文件夹
+    ├── run.py                       # 入口（python run.py [--hidden]）
+    ├── requirements.txt / requirements-dev.txt
+    ├── orbit/
+    │   ├── app.py                   # 装配：引擎 / API / 成就 / 主题 / 托盘 / 桌宠
+    │   ├── core/                    # 内核（不依赖界面）
+    │   │   ├── engine.py server.py lines.py dns* tlsio certs syscfg settings store
+    │   │   ├── achievements.py apiserver.py selftest.py
+    │   │   └── platform/{win,macos,linux}.py
+    │   └── ui/                      # 界面
+    │       ├── theme.py icons.py widgets.py common.py pet.py tray.py main_window.py sound.py
+    │       └── pages/{dashboard,lines,achievements,tools,settings}.py
+    └── build/                       # 打包：Orbit.spec、orbit.iss、三端构建脚本、图标生成</code></pre>
+        <p style="margin-top:14px;"><span class="zh">打包命令见<a href="download.html#">下载页</a>；GitHub Actions 在 push 标签 <code>v*</code> 时会自动测试、构建三端产物并创建 Release。</span><span class="en">Build commands live on the <a href="download.html">download page</a>; pushing a <code>v*</code> tag makes GitHub Actions test, build all three platforms and create a Release.</span></p>
+
+        <h2 id="faq"><span class="zh">10 · 常见问题排查</span><span class="en">10 · Troubleshooting</span></h2>
+        <p><span class="zh">「设置 → 关于 → 打开日志目录」里的 <code>orbit.log</code> 记录了启动、测速、系统设置变更与错误信息，多数问题看最后几十行就能定位。</span><span class="en"><code>orbit.log</code> (Settings → About → Open data folder) records startup, probing, system changes and errors — the last few dozen lines usually explain the problem.</span></p>
+        <details open>
+          <summary><span class="zh">提示端口被占用 / 启动失败</span><span class="en">"Port in use" or failed to start</span></summary>
+          <div class="body"><p><span class="zh">本机代理端口（38457 等）可能被其它代理软件占用，关闭占用端口的程序（例如仍在运行的旧版加速器）后重试即可。</span><span class="en">Another proxy may be holding the local ports (38457 etc.). Close whatever owns them — an older accelerator still running, for example — and retry.</span></p></div>
+        </details>
+        <details>
+          <summary><span class="zh">hosts / DNS 模式无法启动</span><span class="en">hosts / DNS mode won't start</span></summary>
+          <div class="body"><p><span class="zh">这两个模式需要同时满足：① 以管理员身份运行 Orbit；② 根证书已安装并被系统信任。设置页会清楚显示当前权限与证书状态。不满足时请改用「自动」或 PAC 模式。</span><span class="en">Both modes need: (1) Orbit running as administrator, and (2) the root certificate installed and trusted. The Settings page shows your current privileges and certificate state. Otherwise, use Auto or PAC.</span></p></div>
+        </details>
+        <details>
+          <summary><span class="zh">浏览器访问 GitHub 还是慢</span><span class="en">GitHub still feels slow in the browser</span></summary>
+          <div class="body"><p><span class="zh">先看首页「当前线路」的延迟是否正常；再到线路页点「立即测速」。如果浏览器设置了独立代理（例如 SwitchyOmega 或系统里残留的其它代理），请关掉它让 Orbit 接管。使用 PAC / 系统代理模式时，浏览器可能需要重启或刷新代理设置。</span><span class="en">Check the active line's latency on Home, then press Probe now on the Lines page. If your browser runs its own proxy extension (e.g. SwitchyOmega) or another proxy lingers in the system, disable it so Orbit can take over. With PAC / system proxy modes, restart the browser or refresh its proxy settings.</span></p></div>
+        </details>
+        <details>
+          <summary><span class="zh">桌宠不见了</span><span class="en">The pet disappeared</span></summary>
+          <div class="body"><p><span class="zh">在「设置 → 桌宠」确认「显示星灵桌宠」开关是打开的，或右键托盘图标选择「显示 / 隐藏桌宠」。如果它被拖到屏幕外，重新打开一次会回到屏幕内。</span><span class="en">Check that "Show the star-spirit pet" is on in Settings → Pet, or use "Show / hide pet" in the tray menu. If it was dragged off-screen, toggling it brings it back.</span></p></div>
+        </details>
+        <details>
+          <summary><span class="zh">怎样彻底卸载并清空数据？</span><span class="en">How do I uninstall completely?</span></summary>
+          <div class="body"><p><span class="zh">先在「设置 → 证书与安全」移除根证书，退出 Orbit，然后在 Windows「设置 → 应用」中卸载。若不再需要，手动删除 <code>orbit-data</code> 文件夹即可（里面是你的成就与设置）。</span><span class="en">Remove the root certificate in Settings → Certificate &amp; Security, quit Orbit, then uninstall from Windows Settings → Apps. Delete the <code>orbit-data</code> folder too if you don't want to keep your achievements and settings.</span></p></div>
+        </details>
+
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <h4>Orbit 轨道</h4>
+        <p><span class="zh">开源免费的 GitHub 加速器 + 星灵桌宠 + 成就系统 + 桌面小工具。简洁、明了、美观。</span><span class="en">A free, open-source GitHub accelerator with a star-spirit pet, achievements and focus tools. Simple, clear, beautiful.</span></p>
+      </div>
+      <div>
+        <h4><span class="zh">产品</span><span class="en">Product</span></h4>
+        <a href="index.html"><span class="zh">首页</span><span class="en">Home</span></a>
+        <a href="features.html"><span class="zh">功能</span><span class="en">Features</span></a>
+        <a href="download.html"><span class="zh">下载</span><span class="en">Download</span></a>
+        <a href="changelog.html"><span class="zh">更新日志</span><span class="en">Changelog</span></a>
+      </div>
+      <div>
+        <h4><span class="zh">资源</span><span class="en">Resources</span></h4>
+        <a href="docs.html"><span class="zh">使用文档</span><span class="en">Documentation</span></a>
+        <a href="https://github.com/ANIM/orbit" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://github.com/ANIM/orbit/issues" target="_blank" rel="noopener">Issues</a>
+      </div>
+      <div>
+        <h4><span class="zh">许可</span><span class="en">License</span></h4>
+        <a href="https://github.com/ANIM/orbit/blob/main/LICENSE" target="_blank" rel="noopener">GPL-3.0</a>
+        <a href="https://github.com/ANIM/orbit/releases" target="_blank" rel="noopener">Releases</a>
+        <a href="https://github.com/ANIM/orbit/actions" target="_blank" rel="noopener">Actions</a>
+      </div>
+    </div>
+    <div class="fine">
+      <span>© <span data-year>2026</span> ANIM · <span class="zh">GPL-3.0 开源许可</span><span class="en">GPL-3.0 licensed</span></span>
+      <span><span class="zh">Orbit 与 GitHub 无关联；本页插画与截图为原创。</span><span class="en">Orbit is not affiliated with GitHub. Illustrations and screenshots are original.</span></span>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

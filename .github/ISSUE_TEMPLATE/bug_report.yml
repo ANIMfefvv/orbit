@@ -1,0 +1,95 @@
+name: 🐛 问题反馈 / Bug report
+description: 遇到 bug、崩溃或界面异常时使用 / Something is broken or looks wrong
+title: "[Bug] "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        感谢反馈！请尽量填写完整，日志往往能帮我们更快定位问题。
+        Thanks for reporting! Logs help us fix things much faster.
+
+  - type: input
+    id: version
+    attributes:
+      label: Orbit 版本 / Version
+      description: 在「设置 → 关于」里可以看到，例如 0.1.0
+      placeholder: "0.1.0"
+    validations:
+      required: true
+
+  - type: dropdown
+    id: platform
+    attributes:
+      label: 系统 / Operating system
+      options:
+        - Windows 11
+        - Windows 10
+        - macOS
+        - Linux
+        - 其它 / Other
+    validations:
+      required: true
+
+  - type: dropdown
+    id: install
+    attributes:
+      label: 安装方式 / How did you run it
+      options:
+        - Windows 安装包 / Windows installer
+        - 绿色版 / Portable build
+        - 源码运行 / From source (python run.py)
+    validations:
+      required: true
+
+  - type: dropdown
+    id: mode
+    attributes:
+      label: 加速模式 / Mode
+      options:
+        - 自动选择 / Auto
+        - hosts
+        - DNS
+        - PAC
+        - 系统代理 / System proxy
+        - 本机正向代理 / Forward proxy
+        - 未开启加速 / Not accelerating
+    validations:
+      required: false
+
+  - type: textarea
+    id: what
+    attributes:
+      label: 问题描述 / What happened
+      description: 发生了什么？你期望发生什么？请尽量具体。
+      placeholder: "例如：点击加速后，首页一直显示…"
+    validations:
+      required: true
+
+  - type: textarea
+    id: steps
+    attributes:
+      label: 复现步骤 / Steps to reproduce
+      placeholder: |
+        1. 打开 Orbit
+        2. 点击…
+        3. 看到…
+    validations:
+      required: true
+
+  - type: textarea
+    id: logs
+    attributes:
+      label: 日志 / Logs（可选）
+      description: 「设置 → 关于 → 打开日志目录」里的 orbit.log 最后几十行
+      render: text
+    validations:
+      required: false
+
+  - type: textarea
+    id: screenshots
+    attributes:
+      label: 截图 / Screenshots（可选）
+      description: 直接拖拽图片到这里
+    validations:
+      required: false

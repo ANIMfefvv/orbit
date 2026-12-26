@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: 📖 使用文档 / Documentation
+    url: https://github.com/ANIM/orbit/blob/main/docs/docs.html
+    about: 安装、加速模式、根证书、本机 API 与常见问题排查 / Setup, modes, certificates, API and troubleshooting
+  - name: 💬 讨论 / Discussions
+    url: https://github.com/ANIM/orbit/discussions
+    about: 使用交流与想法分享 / Questions, ideas and general chat

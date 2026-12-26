@@ -1,0 +1,39 @@
+# ── Python ──
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# ── 虚拟环境 ──
+.venv/
+venv/
+env/
+
+# ── Orbit 运行时数据（设置、成就、证书、日志）──
+orbit-data/
+**/orbit-data/
+*.log
+
+# ── 构建产物（由 CI / 本地脚本生成，随 GitHub Releases 分发）──
+v*/build/work/
+v*/build/dist/
+v*/build/dist-installer/
+v*/build/tmp-home/
+v*/build/tmp-install/
+v*/build/*.zip
+v*/build/*.tar.gz
+*.AppImage
+
+# ── 临时目录 ──
+_dev_shots/
+_tmptest*/
+tmp-*/
+
+# ── 系统与编辑器 ──
+.DS_Store
+Thumbs.db
+desktop.ini
+.idea/
+.vscode/

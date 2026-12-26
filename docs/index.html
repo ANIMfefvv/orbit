@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-lang="zh">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Orbit 轨道 — GitHub 加速器 · 星灵桌宠 · 桌面小工具</title>
+  <meta name="description" content="Orbit 轨道：开源免费（GPL-3.0）的 GitHub 加速器，自带原创星灵小机器人桌宠、32 枚成就徽章与番茄钟 / 秒表 / 倒计时 / 时钟 / 闹钟，界面仿 macOS 系统设置，简洁、明了、美观。">
+  <meta name="theme-color" content="#5B6CF9">
+  <meta property="og:title" content="Orbit 轨道 — 让 GitHub 一路畅通">
+  <meta property="og:description" content="开源免费的 GitHub 加速器 + 星灵桌宠 + 成就系统 + 桌面小工具。">
+  <meta property="og:image" content="assets/img/og.png">
+  <link rel="icon" type="image/png" href="assets/img/screenshots/app-icon.png">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <script src="assets/js/site.js"></script>
+</head>
+<body>
+
+<header class="nav">
+  <div class="nav-inner">
+    <a class="brand" href="index.html"><img src="assets/img/screenshots/app-icon.png" alt="Orbit"><span>Orbit 轨道</span></a>
+    <nav class="nav-links" aria-label="主导航">
+      <a href="index.html"><span class="zh">首页</span><span class="en">Home</span></a>
+      <a href="features.html"><span class="zh">功能</span><span class="en">Features</span></a>
+      <a href="download.html"><span class="zh">下载</span><span class="en">Download</span></a>
+      <a href="changelog.html"><span class="zh">更新日志</span><span class="en">Changelog</span></a>
+      <a href="docs.html"><span class="zh">文档</span><span class="en">Docs</span></a>
+      <a href="https://github.com/ANIM/orbit" target="_blank" rel="noopener">GitHub</a>
+    </nav>
+    <div class="nav-tools">
+      <button class="pill-btn" type="button" data-toggle-lang aria-label="Switch language">EN</button>
+      <button class="pill-btn" type="button" data-toggle-theme aria-label="Toggle theme"></button>
+    </div>
+  </div>
+</header>
+
+<main>
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="container">
+      <div class="hero-grid">
+        <div>
+          <p class="eyebrow"><span class="zh">Orbit 轨道 · v0.1.0 正式发布</span><span class="en">Orbit · v0.1.0 is here</span></p>
+          <h1><span class="zh">让 GitHub<br><span class="grad-text">一路畅通。</span></span><span class="en">GitHub,<br><span class="grad-text">at full speed.</span></span></h1>
+          <p class="lead">
+            <span class="zh">一个开源免费的 GitHub 加速器，一颗住在桌面上的星灵小机器人，再加一套陪你专注的小工具——简洁、明了、不臃肿。</span>
+            <span class="en">A free, open-source GitHub accelerator, a little star-spirit robot that lives on your desktop, and a set of calm focus tools — simple, clear, never bloated.</span>
+          </p>
+          <div class="btn-row">
+            <a class="btn btn-primary" href="download.html"><span class="zh">下载 Windows 版</span><span class="en">Download for Windows</span></a>
+            <a class="btn btn-secondary" href="https://github.com/ANIM/orbit" target="_blank" rel="noopener"><span class="zh">查看源代码</span><span class="en">View source</span></a>
+          </div>
+          <p class="hero-meta">
+            <span class="zh">Windows 10/11 x64 安装包 · 29 MB · GPL-3.0 开源 · macOS / Linux 构建脚本已就绪</span>
+            <span class="en">Windows 10/11 x64 installer · 29 MB · GPL-3.0 · macOS / Linux build scripts included</span>
+          </p>
+        </div>
+        <div class="hero-art">
+          <img src="assets/img/hero.png" alt="星灵小机器人在星环轨道上" fetchpriority="high">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 截图：浅色 / 深色 -->
+  <section class="section alt">
+    <div class="container">
+      <div class="center reveal">
+        <p class="eyebrow"><span class="zh">macOS 系统设置风格</span><span class="en">Inspired by macOS System Settings</span></p>
+        <h2><span class="zh">一见就懂的界面，<br>光与影都刚刚好。</span><span class="en">A window you understand<br>at first glance.</span></h2>
+        <p class="lead">
+          <span class="zh">左侧栏一眼看全五个页面：首页、线路、成就、小工具、设置。星蓝紫强调色，跟随系统自动切换浅色与深色。</span>
+          <span class="en">Five pages in one tidy sidebar: Home, Lines, Achievements, Tools and Settings. Star blue-violet accents, with light and dark themes that follow your system.</span>
+        </p>
+      </div>
+      <div class="grid-2 stage">
+        <figure class="window reveal">
+          <img src="assets/img/screenshots/dashboard-light.png" alt="首页 · 浅色" loading="lazy">
+          <figcaption><span class="zh">首页 · 浅色 —— 一个大按钮掌控加速，本次用量与最快线路一目了然</span><span class="en">Home · Light — one big button to rule acceleration, live usage and the fastest line at a glance</span></figcaption>
+        </figure>
+        <figure class="window reveal">
+          <img src="assets/img/screenshots/dashboard-dark.png" alt="首页 · 深色" loading="lazy">
+          <figcaption><span class="zh">首页 · 深色 —— 跟随系统自动切换，深夜也不刺眼</span><span class="en">Home · Dark — follows your system automatically, easy on the eyes at night</span></figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- 功能总览 -->
+  <section class="section">
+    <div class="container">
+      <div class="center reveal">
+        <p class="eyebrow"><span class="zh">六件小事，一个窗口</span><span class="en">Six things, one window</span></p>
+        <h2><span class="zh">该有的都有，<br>不该臃肿的一点不加。</span><span class="en">Everything you need,<br>nothing you don't.</span></h2>
+      </div>
+      <div class="cards">
+        <article class="card reveal">
+          <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2.8 5.6 13.4h5.2L11 21.2l7.4-10.6h-5.2z"/></svg></div>
+          <h3><span class="zh">五种加速模式</span><span class="en">Five acceleration modes</span></h3>
+          <p><span class="zh">hosts、DNS、PAC、系统代理、本机正向代理，外加「自动选择」帮你挑最合适的一种。无需管理员也能先用 PAC 模式起飞。</span><span class="en">hosts, DNS, PAC, system proxy and local forward proxy — plus Auto to pick the right one. PAC works without admin rights.</span></p>
+        </article>
+        <article class="card reveal">
+          <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="18" r="2.6"/><circle cx="18" cy="6" r="2.6"/><path d="M8.4 16.4c2.4-1.4 1.2-4.6 3.6-5.6 2.4-1 2.4-2.2 3.6-3.2"/></svg></div>
+          <h3><span class="zh">智能测速 · 自动换线</span><span class="en">Smart probing · Auto switching</span></h3>
+          <p><span class="zh">自动发现 GitHub CDN 节点并按 TCP + TLS 延迟打分，掉线自动冷却、自动切到最快可用线路，也能添加自己的线路。</span><span class="en">Discovers GitHub CDN nodes and scores them by TCP + TLS latency. Stale lines cool down and traffic moves to the fastest healthy one. Add your own lines too.</span></p>
+        </article>
+        <article class="card reveal">
+          <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="7" width="16" height="12" rx="4"/><circle cx="9.2" cy="13" r="1.3" fill="currentColor"/><circle cx="14.8" cy="13" r="1.3" fill="currentColor"/><path d="M12 4v3"/><circle cx="12" cy="3.4" r="1"/></svg></div>
+          <h3><span class="zh">星灵小机器人桌宠</span><span class="en">Star-spirit desktop pet</span></h3>
+          <p><span class="zh">原创矢量小机器人，住在桌面角落里：会跟着加速状态换表情，点一下会说话，双击回到主界面，拖到哪儿都记得住。</span><span class="en">An original vector robot in the corner of your desktop. It reacts to acceleration state, talks when clicked, opens the app on double-click and remembers where you put it.</span></p>
+        </article>
+        <article class="card reveal">
+          <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7.5 4.2h9v5.2a4.5 4.5 0 0 1-9 0V4.2z"/><path d="M7.5 6H4.6v1.3a3 3 0 0 0 3 3M16.5 6h2.9v1.3a3 3 0 0 1-3 3"/><path d="M12 13.9v3.6M8.4 20.2h7.2"/></svg></div>
+          <h3><span class="zh">32 枚成就徽章</span><span class="en">32 achievement badges</span></h3>
+          <p><span class="zh">第一次启动、第一次加速、专注 25 分钟、深夜护航……四档等级徽章墙，数据驱动、进度可见，慢慢点亮它们。</span><span class="en">First launch, first boost, a 25-minute focus, a midnight session… A four-tier badge wall with visible progress, just waiting to light up.</span></p>
+        </article>
+        <article class="card reveal">
+          <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13.4" r="7.2"/><path d="M12 9.6v3.8l2.4 1.6M9.6 3.4h4.8M12 3.4v2.8"/></svg></div>
+          <h3><span class="zh">五件专注小工具</span><span class="en">Five focus tools</span></h3>
+          <p><span class="zh">番茄钟、秒表、倒计时、时钟（含五座世界城市）、闹钟。轻量、即开即用，完成番茄钟还能解锁成就。</span><span class="en">Pomodoro, stopwatch, countdown, clock with five world cities, and alarms. Lightweight and instant — finishing a pomodoro even unlocks badges.</span></p>
+        </article>
+        <article class="card reveal">
+          <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.2 19 5.8v5.4c0 4.4-2.9 7.6-7 9.6-4.2-2-7-5.2-7-9.6V5.8z"/><path d="M8.8 12l2.2 2.2 4.2-4.4"/></svg></div>
+          <h3><span class="zh">透明、可控、可退出</span><span class="en">Transparent and reversible</span></h3>
+          <p><span class="zh">根证书未信任时只做隧道透传、不解密 HTTPS；证书可一键安装与移除；异常退出下次启动自动回收系统设置；本机 API 仅监听 127.0.0.1 且需要令牌。</span><span class="en">Without a trusted root, Orbit only tunnels — it never decrypts HTTPS. The certificate installs and removes in one click, leftover system changes are recovered on next launch, and the local API binds 127.0.0.1 with a token.</span></p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 线路页 -->
+  <section class="section alt">
+    <div class="container split">
+      <div class="reveal">
+        <p class="eyebrow"><span class="zh">线路</span><span class="en">Lines</span></p>
+        <h2><span class="zh">谁最快，<br>让延迟说话。</span><span class="en">Let latency<br>do the talking.</span></h2>
+        <p class="sub"><span class="zh">每一条线路都显示类型、地址、实时延迟和评分条；「使用中」标记当前线路，超时的自动进入冷却。自动线路和自定义线路（IP / 域名 / SOCKS5 / HTTP 代理）都在这一个列表里。</span><span class="en">Every line shows its type, address, live latency and score bar. The active one is marked, timed-out ones cool down automatically. Auto-discovered lines and custom ones (IP / domain / SOCKS5 / HTTP proxy) live in one list.</span></p>
+        <ul class="feature-list">
+          <li><span class="zh">TCP + TLS 双重探测，假节点无处遁形</span><span class="en">TCP + TLS double probing filters out dead nodes</span></li>
+          <li><span class="zh">一键开关、删除、立即测速</span><span class="en">Toggle, delete and re-probe in one click</span></li>
+          <li><span class="zh">自定义线路只在它对应的域名上生效</span><span class="en">Custom lines only serve the domains they were discovered for</span></li>
+        </ul>
+      </div>
+      <figure class="window reveal">
+        <img src="assets/img/screenshots/lines-light.png" alt="线路页" loading="lazy">
+        <figcaption><span class="zh">线路页 —— 自动节点与自定义线路</span><span class="en">Lines page — auto nodes and custom lines</span></figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- 成就 -->
+  <section class="section">
+    <div class="container split reverse">
+      <figure class="window reveal">
+        <img src="assets/img/screenshots/achievements-light.png" alt="成就页" loading="lazy">
+        <figcaption><span class="zh">成就页 —— 青铜 / 白银 / 黄金 / 钻石四档徽章</span><span class="en">Achievements — bronze, silver, gold and diamond badges</span></figcaption>
+      </figure>
+      <div class="reveal">
+        <p class="eyebrow"><span class="zh">成就</span><span class="en">Achievements</span></p>
+        <h2><span class="zh">每一次坚持，<br>都值得一枚徽章。</span><span class="en">Every streak deserves<br>a badge.</span></h2>
+        <p class="sub"><span class="zh">不需要你刻意刷：启动加速、传输数据、完成番茄钟、建一个闹钟、给星灵挠痒痒……进度会自动累计。徽章墙会按「已解锁 / 进行中」排序，未解锁的也能看到进度条。</span><span class="en">No grinding required: launching acceleration, moving data, finishing a pomodoro, setting an alarm, poking the pet — progress adds up on its own. The wall puts unlocked badges first, and locked ones still show their progress.</span></p>
+        <ul class="feature-list">
+          <li><span class="zh">32 枚徽章，四档等级，数据驱动</span><span class="en">32 badges, four tiers, fully data-driven</span></li>
+          <li><span class="zh">解锁瞬间：右下角通知 + 星灵报喜</span><span class="en">On unlock: a desktop notification and the pet cheers</span></li>
+          <li><span class="zh">成就进度通过本机 API 也能读到</span><span class="en">Progress is readable via the local API, too</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- 小工具 -->
+  <section class="section alt">
+    <div class="container">
+      <div class="center reveal">
+        <p class="eyebrow"><span class="zh">小工具</span><span class="en">Tools</span></p>
+        <h2><span class="zh">专注的时候，<br>它就在旁边。</span><span class="en">When you focus,<br>it's right there.</span></h2>
+        <p class="lead"><span class="zh">一个页面切换五件小工具，没有弹窗、没有广告、没有多余的面板。</span><span class="en">One page, five small tools. No popups, no ads, no clutter.</span></p>
+      </div>
+      <div class="grid-3 stage">
+        <figure class="window reveal">
+          <img src="assets/img/screenshots/tools-pomodoro-light.png" alt="番茄钟" loading="lazy">
+          <figcaption><span class="zh">番茄钟 —— 25 / 5 / 15 分钟，四轮后自动建议长休</span><span class="en">Pomodoro — 25 / 5 / 15 min, long break after four rounds</span></figcaption>
+        </figure>
+        <figure class="window reveal">
+          <img src="assets/img/screenshots/tools-stopwatch-light.png" alt="秒表" loading="lazy">
+          <figcaption><span class="zh">秒表 —— 分段计次，毫秒级精度</span><span class="en">Stopwatch — laps with centisecond precision</span></figcaption>
+        </figure>
+        <figure class="window reveal">
+          <img src="assets/img/screenshots/tools-countdown-light.png" alt="倒计时" loading="lazy">
+          <figcaption><span class="zh">倒计时 —— 环形进度，到点响铃提醒</span><span class="en">Countdown — ring progress and a chime when time's up</span></figcaption>
+        </figure>
+        <figure class="window reveal">
+          <img src="assets/img/screenshots/tools-clock-light.png" alt="时钟" loading="lazy">
+          <figcaption><span class="zh">时钟 —— 大字时间 + 北京 / 东京 / 伦敦 / 纽约 / 悉尼</span><span class="en">Clock — big time plus Beijing, Tokyo, London, New York and Sydney</span></figcaption>
+        </figure>
+        <figure class="window reveal">
+          <img src="assets/img/screenshots/tools-alarm-light.png" alt="闹钟" loading="lazy">
+          <figcaption><span class="zh">闹钟 —— 多个闹钟、独立开关，到点响铃 + 桌面提醒</span><span class="en">Alarms — several alarms, individual switches, chime + desktop notice</span></figcaption>
+        </figure>
+        <figure class="window reveal">
+          <img src="assets/img/screenshots/settings-light.png" alt="设置" loading="lazy">
+          <figcaption><span class="zh">设置 —— 模式、外观、证书、自启、桌宠、API，一页管全</span><span class="en">Settings — mode, appearance, certificate, autostart, pet and API on one page</span></figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- 星灵桌宠 -->
+  <section class="section">
+    <div class="container split">
+      <div class="reveal">
+        <p class="eyebrow"><span class="zh">星灵 · 原创桌宠</span><span class="en">Starlight · the original pet</span></p>
+        <h2><span class="zh">你好，我是星灵。<br>以后就住在你桌面啦。</span><span class="en">Hi, I'm Starlight.<br>I live on your desktop now.</span></h2>
+        <p class="sub"><span class="zh">它是完全原创的矢量小机器人：星蓝紫的身体、发光的眼睛、头顶的小天线和绕身的行星轨道环。没有外部图片素材，全部由程序直接绘制——所以体积小、缩放清晰、几乎不占资源。</span><span class="en">A fully original vector robot: star blue-violet body, glowing eyes, a little antenna and an orbiting ring. No image assets at all — drawn directly by code, so it stays tiny, crisp at any size and practically free to run.</span></p>
+        <ul class="feature-list">
+          <li><span class="zh">加速中：眼睛变绿、轨道飞转、冒出环绕星点</span><span class="en">Accelerating: green eyes, faster orbit, sparkling stars</span></li>
+          <li><span class="zh">单机：点一下会说话、冒气泡；拖动可摆放，位置自动记住</span><span class="en">Click to chat with a speech bubble; drag it anywhere and it remembers</span></li>
+          <li><span class="zh">双击打开主界面，右键菜单可加速 / 隐藏 / 退出</span><span class="en">Double-click to open Orbit; right-click to accelerate, hide or quit</span></li>
+          <li><span class="zh">小 / 中 / 大三档尺寸，可在设置里随时隐藏</span><span class="en">Small / medium / large sizes; hide it anytime in Settings</span></li>
+        </ul>
+      </div>
+      <div class="art reveal">
+        <img class="pet" src="assets/img/screenshots/pet-light.png" alt="星灵小机器人桌宠">
+      </div>
+    </div>
+  </section>
+
+  <!-- 开源 -->
+  <section class="section alt">
+    <div class="container">
+      <div class="center reveal">
+        <p class="eyebrow"><span class="zh">开源 · GPL-3.0</span><span class="en">Open source · GPL-3.0</span></p>
+        <h2><span class="zh">每一个版本，<br>都住在自己的文件夹里。</span><span class="en">Every version lives<br>in its own folder.</span></h2>
+        <p class="lead"><span class="zh">仓库按版本号分目录（<code>v0.1.0/</code>），代码、打包脚本、CI 工作流全部公开；GitHub Actions 自动完成自检、三端构建并发布 Release。</span><span class="en">The repository keeps one folder per version (<code>v0.1.0/</code>). Code, build scripts and CI workflows are all public; GitHub Actions runs the self-test, builds all three platforms and publishes releases.</span></p>
+      </div>
+      <div class="stats">
+        <div class="stat reveal"><b>5</b><span><span class="zh">种加速模式 + 自动</span><span class="en">modes + Auto</span></span></div>
+        <div class="stat reveal"><b>32</b><span><span class="zh">枚数据驱动成就徽章</span><span class="en">data-driven achievements</span></span></div>
+        <div class="stat reveal"><b>5</b><span><span class="zh">件桌面小工具</span><span class="en">desktop tools</span></span></div>
+        <div class="stat reveal"><b>1</b><span><span class="zh">只原创星灵小机器人</span><span class="en">original star-spirit pet</span></span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="section tight">
+    <div class="container">
+      <div class="cta-band reveal">
+        <h2><span class="zh">准备好起飞了吗？</span><span class="en">Ready for liftoff?</span></h2>
+        <p class="lead"><span class="zh">下载 Orbit 轨道 v0.1.0，或者直接从源码运行——它是免费的，也会一直免费。</span><span class="en">Download Orbit v0.1.0, or run it straight from source. It's free, and it always will be.</span></p>
+        <div class="btn-row center">
+          <a class="btn btn-primary" href="download.html"><span class="zh">前往下载</span><span class="en">Download</span></a>
+          <a class="btn btn-secondary" href="docs.html"><span class="zh">阅读文档</span><span class="en">Read the docs</span></a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <h4>Orbit 轨道</h4>
+        <p><span class="zh">开源免费的 GitHub 加速器 + 星灵桌宠 + 成就系统 + 桌面小工具。简洁、明了、美观。</span><span class="en">A free, open-source GitHub accelerator with a star-spirit pet, achievements and focus tools. Simple, clear, beautiful.</span></p>
+      </div>
+      <div>
+        <h4><span class="zh">产品</span><span class="en">Product</span></h4>
+        <a href="index.html"><span class="zh">首页</span><span class="en">Home</span></a>
+        <a href="features.html"><span class="zh">功能</span><span class="en">Features</span></a>
+        <a href="download.html"><span class="zh">下载</span><span class="en">Download</span></a>
+        <a href="changelog.html"><span class="zh">更新日志</span><span class="en">Changelog</span></a>
+      </div>
+      <div>
+        <h4><span class="zh">资源</span><span class="en">Resources</span></h4>
+        <a href="docs.html"><span class="zh">使用文档</span><span class="en">Documentation</span></a>
+        <a href="https://github.com/ANIM/orbit" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://github.com/ANIM/orbit/issues" target="_blank" rel="noopener">Issues</a>
+      </div>
+      <div>
+        <h4><span class="zh">许可</span><span class="en">License</span></h4>
+        <a href="https://github.com/ANIM/orbit/blob/main/LICENSE" target="_blank" rel="noopener">GPL-3.0</a>
+        <a href="https://github.com/ANIM/orbit/releases" target="_blank" rel="noopener">Releases</a>
+        <a href="https://github.com/ANIM/orbit/actions" target="_blank" rel="noopener">Actions</a>
+      </div>
+    </div>
+    <div class="fine">
+      <span>© <span data-year>2026</span> ANIM · <span class="zh">GPL-3.0 开源许可</span><span class="en">GPL-3.0 licensed</span></span>
+      <span><span class="zh">Orbit 与 GitHub 无关联；本页插画与截图为原创。</span><span class="en">Orbit is not affiliated with GitHub. Illustrations and screenshots are original.</span></span>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

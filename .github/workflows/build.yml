@@ -1,0 +1,128 @@
+name: build
+
+on:
+  push:
+    branches: [main]
+    tags: ["v*"]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+env:
+  PYTHONDONTWRITEBYTECODE: "1"
+
+jobs:
+  test:
+    name: 内核自检 · Linux
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: v0.1.0
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - name: 安装依赖
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+      - name: 核心自检（离线 9 项）
+        run: python -m orbit.core.selftest
+      - name: UI 模块导入与编译检查（offscreen）
+        run: |
+          sudo apt-get update && sudo apt-get install -y libegl1 libxkbcommon0 libgl1 libdbus-1-3
+          QT_QPA_PLATFORM=offscreen python -c "import orbit.app, orbit.ui.main_window, orbit.ui.pet, orbit.ui.pages.tools, orbit.ui.pages.achievements, orbit.ui.pages.settings; print('orbit ui imports ok')"
+
+  build-windows:
+    name: 打包 · Windows x64 安装包
+    runs-on: windows-latest
+    defaults:
+      run:
+        working-directory: v0.1.0
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - name: 安装依赖
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt -r requirements-dev.txt
+      - name: PyInstaller + Inno Setup
+        shell: pwsh
+        run: ./build/build_windows.ps1 -Python python -Iscc "C:\Program Files (x86)\Inno Setup 6\ISCC.exe"
+      - name: 压缩绿色版
+        shell: pwsh
+        run: Compress-Archive -Path build/dist/Orbit -DestinationPath build/dist-installer/Orbit-0.1.0-windows-x64-portable.zip -Force
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Orbit-0.1.0-windows-x64
+          path: |
+            v0.1.0/build/dist-installer/Orbit-Setup-*.exe
+            v0.1.0/build/dist-installer/Orbit-0.1.0-windows-x64-portable.zip
+
+  build-macos:
+    name: 打包 · macOS
+    runs-on: macos-latest
+    defaults:
+      run:
+        working-directory: v0.1.0
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - name: 安装依赖
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt -r requirements-dev.txt
+      - name: 打包 .app
+        run: bash build/build_macos.sh
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Orbit-0.1.0-macos
+          path: v0.1.0/build/dist-installer/orbit-0.1.0-macos-*.zip
+
+  build-linux:
+    name: 打包 · Linux x64
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: v0.1.0
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - name: 安装依赖
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt -r requirements-dev.txt
+      - name: 打包 tar.gz
+        run: bash build/build_linux.sh
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Orbit-0.1.0-linux-x64
+          path: v0.1.0/build/dist-installer/orbit-0.1.0-linux-*.tar.gz
+
+  release:
+    name: 发布 Release（仅 tag）
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: [test, build-windows, build-macos, build-linux]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          path: artifacts
+      - name: 列出产物
+        run: find artifacts -type f -maxdepth 3 -print
+      - uses: softprops/action-gh-release@v2
+        with:
+          generate_release_notes: true
+          files: |
+            artifacts/**/*.exe
+            artifacts/**/*.zip
+            artifacts/**/*.tar.gz

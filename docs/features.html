@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-lang="zh">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>功能 — Orbit 轨道</title>
+  <meta name="description" content="Orbit 轨道功能详解：五种加速模式、智能测速自动换线、证书与安全、32 枚成就徽章、五件专注小工具、星灵小机器人桌宠、本机 API。">
+  <meta name="theme-color" content="#5B6CF9">
+  <link rel="icon" type="image/png" href="assets/img/screenshots/app-icon.png">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <script src="assets/js/site.js"></script>
+</head>
+<body>
+
+<header class="nav">
+  <div class="nav-inner">
+    <a class="brand" href="index.html"><img src="assets/img/screenshots/app-icon.png" alt="Orbit"><span>Orbit 轨道</span></a>
+    <nav class="nav-links" aria-label="主导航">
+      <a href="index.html"><span class="zh">首页</span><span class="en">Home</span></a>
+      <a href="features.html"><span class="zh">功能</span><span class="en">Features</span></a>
+      <a href="download.html"><span class="zh">下载</span><span class="en">Download</span></a>
+      <a href="changelog.html"><span class="zh">更新日志</span><span class="en">Changelog</span></a>
+      <a href="docs.html"><span class="zh">文档</span><span class="en">Docs</span></a>
+      <a href="https://github.com/ANIM/orbit" target="_blank" rel="noopener">GitHub</a>
+    </nav>
+    <div class="nav-tools">
+      <button class="pill-btn" type="button" data-toggle-lang aria-label="Switch language">EN</button>
+      <button class="pill-btn" type="button" data-toggle-theme aria-label="Toggle theme"></button>
+    </div>
+  </div>
+</header>
+
+<main>
+
+  <section class="section tight">
+    <div class="container center reveal">
+      <p class="eyebrow"><span class="zh">功能</span><span class="en">Features</span></p>
+      <h1 style="font-size: clamp(38px, 5vw, 62px);"><span class="zh">小体积，<br><span class="grad-text">大满足。</span></span><span class="en">Small app,<br><span class="grad-text">big delight.</span></span></h1>
+      <p class="lead"><span class="zh">Orbit 只做几件事，但每一件都做到顺手：把 GitHub 加速好，让桌面多一位星灵，再帮你把专注变成看得见的徽章。</span><span class="en">Orbit does a few things, and does them well: it makes GitHub fast, puts a little star-spirit on your desktop, and turns your focus into badges you can see.</span></p>
+    </div>
+  </section>
+
+  <!-- 加速模式 -->
+  <section class="section alt">
+    <div class="container">
+      <div class="center reveal">
+        <p class="eyebrow"><span class="zh">加速内核</span><span class="en">Acceleration core</span></p>
+        <h2><span class="zh">六种选择，<br>总有一种适合你的电脑。</span><span class="en">Six ways to fly,<br>one fits your machine.</span></h2>
+      </div>
+      <div class="table-wrap reveal">
+        <table>
+          <thead>
+            <tr>
+              <th><span class="zh">模式</span><span class="en">Mode</span></th>
+              <th><span class="zh">原理</span><span class="en">How it works</span></th>
+              <th><span class="zh">权限</span><span class="en">Privileges</span></th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><b><span class="zh">自动选择</span><span class="en">Auto</span></b></td>
+              <td><span class="zh">有管理员权限且根证书已信任时用 hosts，否则用 PAC —— 推荐</span><span class="en">Uses hosts when running as admin with a trusted root, otherwise PAC — recommended</span></td>
+              <td><span class="zh">视情况</span><span class="en">Depends</span></td>
+            </tr>
+            <tr>
+              <td><b>PAC</b></td>
+              <td><span class="zh">写入系统 PAC 脚本，浏览器访问 GitHub 域名时自动走本机 127.0.0.1:38457 代理</span><span class="en">Sets a system PAC script so browsers route GitHub domains through 127.0.0.1:38457</span></td>
+              <td><span class="zh">普通用户</span><span class="en">Standard user</span></td>
+            </tr>
+            <tr>
+              <td><b><span class="zh">系统代理</span><span class="en">System proxy</span></b></td>
+              <td><span class="zh">设置 Windows 系统 HTTP 代理为 127.0.0.1:38457，所有遵循系统代理的程序都可使用</span><span class="en">Sets the Windows HTTP proxy to 127.0.0.1:38457 for every app that follows system proxy settings</span></td>
+              <td><span class="zh">普通用户</span><span class="en">Standard user</span></td>
+            </tr>
+            <tr>
+              <td><b>hosts</b></td>
+              <td><span class="zh">把 GitHub 相关域名指向 127.0.0.1（由 Orbit 在 443/80 端口接管并转发到最优节点），最彻底</span><span class="en">Points GitHub domains to 127.0.0.1, where Orbit accepts 443/80 and relays to the best node — the most thorough option</span></td>
+              <td><span class="zh">管理员 + 已信任证书</span><span class="en">Admin + trusted cert</span></td>
+            </tr>
+            <tr>
+              <td><b>DNS</b></td>
+              <td><span class="zh">把网卡 DNS 改为 Orbit 内置的本地 DNS（127.0.0.1），按需解析 GitHub 域名</span><span class="en">Switches adapter DNS to Orbit's built-in local resolver (127.0.0.1), answering GitHub domains on demand</span></td>
+              <td><span class="zh">管理员 + 已信任证书</span><span class="en">Admin + trusted cert</span></td>
+            </tr>
+            <tr>
+              <td><b><span class="zh">本机正向代理</span><span class="en">Local forward proxy</span></b></td>
+              <td><span class="zh">只启动本地代理端口 38457，由其它软件自行配置 HTTP 代理使用</span><span class="en">Just starts the local proxy on 38457 so other software can point at it</span></td>
+              <td><span class="zh">普通用户</span><span class="en">Standard user</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="sub center reveal" style="margin-top:18px;"><span class="zh">无论哪种模式，停止加速、退出程序或异常退出后的下次启动，都会把系统设置还原干净。</span><span class="en">Whichever mode you pick, stopping, quitting, or recovering after a crash always restores your system settings.</span></p>
+    </div>
+  </section>
+
+  <!-- 线路 -->
+  <section class="section">
+    <div class="container split">
+      <div class="reveal">
+        <p class="eyebrow"><span class="zh">线路与测速</span><span class="en">Lines &amp; probing</span></p>
+        <h2><span class="zh">自己找节点，<br>自己挑最快的。</span><span class="en">Finds nodes itself,<br>picks the fastest.</span></h2>
+        <p class="sub"><span class="zh">启动时自动解析并发现 GitHub 的 CDN 边缘节点，对每条线路做 TCP + TLS 双重探测，综合延迟打分；运行中持续观测，线路失效自动冷却并切换到下一条可用线路。</span><span class="en">On start, Orbit discovers GitHub edge nodes, probes each line over TCP + TLS, and scores it by latency. While running it keeps watching; failing lines cool down and traffic moves to the next healthy one.</span></p>
+        <ul class="feature-list">
+          <li><span class="zh">线路类型：CDN IP、域名、SOCKS5、HTTP 代理</span><span class="en">Line types: CDN IP, domain, SOCKS5, HTTP proxy</span></li>
+          <li><span class="zh">支持添加、启停、删除自定义线路</span><span class="en">Add, toggle and remove custom lines</span></li>
+          <li><span class="zh">自动线路带域名归属，避免「下错站」</span><span class="en">Auto lines remember their domains, so requests never land on the wrong endpoint</span></li>
+        </ul>
+      </div>
+      <figure class="window reveal">
+        <img src="assets/img/screenshots/lines-dark.png" alt="线路页 · 深色" loading="lazy">
+        <figcaption><span class="zh">线路页 · 深色 —— 延迟、评分条、使用中标记与开关</span><span class="en">Lines · Dark — latency, score bar, active badge and switches</span></figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- 证书与安全 -->
+  <section class="section alt">
+    <div class="container split reverse">
+      <figure class="window reveal">
+        <img src="assets/img/screenshots/settings-cert-light.png" alt="证书与安全" loading="lazy">
+        <figcaption><span class="zh">设置 → 证书与安全 —— 状态一目了然</span><span class="en">Settings → Certificate &amp; Security — status at a glance</span></figcaption>
+      </figure>
+      <div class="reveal">
+        <p class="eyebrow"><span class="zh">证书与安全</span><span class="en">Certificate &amp; security</span></p>
+        <h2><span class="zh">不信任，<br>就不解密。</span><span class="en">No trust,<br>no decryption.</span></h2>
+        <p class="sub"><span class="zh">Orbit 自己生成并保管一张本地根证书。只有当你明确安装并信任它之后，才会启用 MITM 完整加速与 hosts / DNS 模式；否则一律走原始 TCP 隧道透传——照样能用、更安全。</span><span class="en">Orbit generates and keeps its own local root certificate. Only after you install and trust it does full MITM acceleration (and hosts / DNS modes) switch on; otherwise everything travels through an untouched TCP tunnel — still works, even safer.</span></p>
+        <ul class="feature-list">
+          <li><span class="zh">设置页一键安装 / 移除根证书，随时查看指纹与路径</span><span class="en">Install or remove the root cert from Settings, with fingerprint and path in view</span></li>
+          <li><span class="zh">异常退出后，下次启动自动回收 hosts / PAC / 代理 / DNS 更改</span><span class="en">After a crash, leftover hosts / PAC / proxy / DNS changes are rolled back on next launch</span></li>
+          <li><span class="zh">本机 API 仅监听 127.0.0.1，且必须携带 Bearer Token</span><span class="en">The local API binds 127.0.0.1 only and requires a bearer token</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- 成就 -->
+  <section class="section">
+    <div class="container split">
+      <div class="reveal">
+        <p class="eyebrow"><span class="zh">成就系统</span><span class="en">Achievements</span></p>
+        <h2><span class="zh">32 枚徽章，<br>四档等级。</span><span class="en">32 badges,<br>four tiers.</span></h2>
+        <p class="sub"><span class="zh">从「第一次启动加速」到「累计传输 10 GB」，从「完成第一个番茄钟」到「累计专注 100 小时」——所有指标由数据驱动，解锁记录保存在本地 <code>orbit-data/achiev_state.json</code>。</span><span class="en">From "first boost" to "10 GB transferred", from "first pomodoro" to "100 hours of focus" — every metric is data-driven, and unlocks are stored locally in <code>orbit-data/achiev_state.json</code>.</span></p>
+        <ul class="feature-list">
+          <li><span class="zh">铜 / 银 / 金 / 钻四档徽章配色，未解锁也能看到进度条</span><span class="en">Bronze / silver / gold / diamond colours, with progress bars on locked badges</span></li>
+          <li><span class="zh">解锁时弹出桌面通知，星灵也会替你高兴</span><span class="en">A desktop notice pops up on unlock, and the pet cheers with you</span></li>
+          <li><span class="zh">「深夜护航」：凌晨 0–5 点启动加速解锁</span><span class="en">"Night owl": start accelerating between 00:00 and 05:00 to unlock</span></li>
+        </ul>
+      </div>
+      <figure class="window reveal">
+        <img src="assets/img/screenshots/achievements-light-2.png" alt="成就徽章墙" loading="lazy">
+        <figcaption><span class="zh">成就页 · 向下滚动 —— 已解锁与进行中的徽章</span><span class="en">Achievements · scrolled — unlocked and in-progress badges</span></figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- 小工具 -->
+  <section class="section alt">
+    <div class="container">
+      <div class="center reveal">
+        <p class="eyebrow"><span class="zh">小工具</span><span class="en">Tools</span></p>
+        <h2><span class="zh">专注，从一件小事开始。</span><span class="en">Focus starts with one small thing.</span></h2>
+      </div>
+      <div class="grid-3 stage">
+        <figure class="window reveal">
+          <img src="assets/img/screenshots/tools-pomodoro-light.png" alt="番茄钟" loading="lazy">
+          <figcaption><span class="zh">番茄钟 —— 25 分钟专注 / 5 分钟短休 / 15 分钟长休</span><span class="en">Pomodoro — 25 min focus / 5 min short break / 15 min long break</span></figcaption>
+        </figure>
+        <figure class="window reveal">
+          <img src="assets/img/screenshots/tools-stopwatch-light.png" alt="秒表" loading="lazy">
+          <figcaption><span class="zh">秒表 —— 开始 / 计次 / 重置，分段与总计一清二楚</span><span class="en">Stopwatch — start, lap, reset; splits and totals laid out clearly</span></figcaption>
+        </figure>
+        <figure class="window reveal">
+          <img src="assets/img/screenshots/tools-countdown-light.png" alt="倒计时" loading="lazy">
+          <figcaption><span class="zh">倒计时 —— 时 / 分 / 秒自由设定，环形进度 + 到点响铃</span><span class="en">Countdown — set h / m / s freely, ring progress and an alarm chime</span></figcaption>
+        </figure>
+        <figure class="window reveal">
+          <img src="assets/img/screenshots/tools-clock-light.png" alt="时钟" loading="lazy">
+          <figcaption><span class="zh">时钟 —— 本地时间与日期，另附五座世界城市</span><span class="en">Clock — local time and date, plus five world cities</span></figcaption>
+        </figure>
+        <figure class="window reveal">
+          <img src="assets/img/screenshots/tools-alarm-light.png" alt="闹钟" loading="lazy">
+          <figcaption><span class="zh">闹钟 —— 备注、开关、删除；到点响铃三次并弹通知</span><span class="en">Alarms — labels, switches, delete; rings three times with a notice</span></figcaption>
+        </figure>
+        <figure class="window reveal">
+          <img src="assets/img/screenshots/tools-pomodoro-dark.png" alt="番茄钟 · 深色" loading="lazy">
+          <figcaption><span class="zh">深色主题下的小工具 —— 同样清晰克制</span><span class="en">Tools in dark mode — just as calm and clear</span></figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- 桌宠 -->
+  <section class="section">
+    <div class="container split">
+      <div class="reveal">
+        <p class="eyebrow"><span class="zh">星灵桌宠</span><span class="en">Star-spirit pet</span></p>
+        <h2><span class="zh">会呼吸的<br>桌面小伙伴。</span><span class="en">A little companion<br>that breathes.</span></h2>
+        <p class="sub"><span class="zh">星灵由 Orbit 用矢量直接绘制——没有一张外部贴图，所以无论 84 像素还是 140 像素都锐利清晰，内存与 CPU 开销都很低（单个 40ms 定时器）。</span><span class="en">Starlight is drawn in vectors by Orbit itself — not a single external image — so it stays sharp at 84 or 140 pixels while sipping memory and CPU on a single 40 ms timer.</span></p>
+        <ul class="feature-list">
+          <li><span class="zh">待机：轻轻悬浮、偶尔眨眼；长时间无人理它会打盹 Zzz</span><span class="en">Idle: gentle bobbing and the odd blink; dozes off with Zzz if ignored</span></li>
+          <li><span class="zh">加速中：眼睛变绿、能量环转动、轨道加速并冒出星点</span><span class="en">Accelerating: green eyes, spinning energy ring, faster orbit and sparkles</span></li>
+          <li><span class="zh">出错了：眼神委屈，提示你去首页看看提示</span><span class="en">On error: a worried look, nudging you to check the Home page</span></li>
+          <li><span class="zh">完全离线：不联网、不上传、不收集任何数据</span><span class="en">Fully offline: no network, no uploads, no data collection</span></li>
+        </ul>
+      </div>
+      <div class="art reveal">
+        <div style="display:flex;gap:22px;align-items:flex-end;flex-wrap:wrap;justify-content:center;">
+          <img class="pet" src="assets/img/screenshots/pet-light.png" alt="星灵 · 浅色" style="max-height:280px;width:auto;">
+          <img class="pet" src="assets/img/screenshots/pet-dark.png" alt="星灵 · 深色" style="max-height:220px;width:auto;">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 本机 API -->
+  <section class="section alt">
+    <div class="container">
+      <div class="center reveal">
+        <p class="eyebrow"><span class="zh">本机 API</span><span class="en">Local API</span></p>
+        <h2><span class="zh">给爱折腾的你，<br>留了一扇小门。</span><span class="en">A little door for<br>the tinkerers.</span></h2>
+        <p class="lead"><span class="zh">默认开启，仅监听 127.0.0.1:38458，需要设置页里的 Bearer Token。可以在设置中关闭，也可以随时读取最新令牌。</span><span class="en">On by default, bound to 127.0.0.1:38458 and protected by the bearer token shown in Settings. Turn it off anytime, or copy the token whenever you need it.</span></p>
+      </div>
+      <div class="table-wrap reveal">
+        <table>
+          <thead>
+            <tr>
+              <th><span class="zh">接口</span><span class="en">Endpoint</span></th>
+              <th><span class="zh">说明</span><span class="en">Description</span></th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td><code>GET /status</code></td><td><span class="zh">当前加速状态、模式、用量、当前线路</span><span class="en">Acceleration state, mode, usage and active line</span></td></tr>
+            <tr><td><code>POST /start</code> · <code>POST /stop</code></td><td><span class="zh">启动 / 停止加速</span><span class="en">Start / stop acceleration</span></td></tr>
+            <tr><td><code>GET /lines</code></td><td><span class="zh">线路列表与测速结果</span><span class="en">Lines and probe results</span></td></tr>
+            <tr><td><code>GET /achievements</code></td><td><span class="zh">成就状态（徽章、进度、解锁时间）</span><span class="en">Achievement state (badges, progress, unlock times)</span></td></tr>
+            <tr><td><code>GET /pet</code></td><td><span class="zh">星灵桌宠当前状态</span><span class="en">Current state of the star-spirit pet</span></td></tr>
+            <tr><td><code>WS /events</code></td><td><span class="zh">实时事件流（状态变化等）</span><span class="en">Live event stream (state changes, etc.)</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="section tight">
+    <div class="container">
+      <div class="cta-band reveal">
+        <h2><span class="zh">看完了？去把它装进电脑试试。</span><span class="en">Seen enough? Put it on your machine.</span></h2>
+        <div class="btn-row center">
+          <a class="btn btn-primary" href="download.html"><span class="zh">下载 Orbit 轨道</span><span class="en">Download Orbit</span></a>
+          <a class="btn btn-secondary" href="docs.html"><span class="zh">阅读文档</span><span class="en">Read the docs</span></a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <h4>Orbit 轨道</h4>
+        <p><span class="zh">开源免费的 GitHub 加速器 + 星灵桌宠 + 成就系统 + 桌面小工具。简洁、明了、美观。</span><span class="en">A free, open-source GitHub accelerator with a star-spirit pet, achievements and focus tools. Simple, clear, beautiful.</span></p>
+      </div>
+      <div>
+        <h4><span class="zh">产品</span><span class="en">Product</span></h4>
+        <a href="index.html"><span class="zh">首页</span><span class="en">Home</span></a>
+        <a href="features.html"><span class="zh">功能</span><span class="en">Features</span></a>
+        <a href="download.html"><span class="zh">下载</span><span class="en">Download</span></a>
+        <a href="changelog.html"><span class="zh">更新日志</span><span class="en">Changelog</span></a>
+      </div>
+      <div>
+        <h4><span class="zh">资源</span><span class="en">Resources</span></h4>
+        <a href="docs.html"><span class="zh">使用文档</span><span class="en">Documentation</span></a>
+        <a href="https://github.com/ANIM/orbit" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://github.com/ANIM/orbit/issues" target="_blank" rel="noopener">Issues</a>
+      </div>
+      <div>
+        <h4><span class="zh">许可</span><span class="en">License</span></h4>
+        <a href="https://github.com/ANIM/orbit/blob/main/LICENSE" target="_blank" rel="noopener">GPL-3.0</a>
+        <a href="https://github.com/ANIM/orbit/releases" target="_blank" rel="noopener">Releases</a>
+        <a href="https://github.com/ANIM/orbit/actions" target="_blank" rel="noopener">Actions</a>
+      </div>
+    </div>
+    <div class="fine">
+      <span>© <span data-year>2026</span> ANIM · <span class="zh">GPL-3.0 开源许可</span><span class="en">GPL-3.0 licensed</span></span>
+      <span><span class="zh">Orbit 与 GitHub 无关联；本页插画与截图为原创。</span><span class="en">Orbit is not affiliated with GitHub. Illustrations and screenshots are original.</span></span>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

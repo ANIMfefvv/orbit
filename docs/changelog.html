@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-lang="zh">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>更新日志 — Orbit 轨道</title>
+  <meta name="description" content="Orbit 轨道更新日志：v0.1.0 首个正式版本的全部内容。">
+  <meta name="theme-color" content="#5B6CF9">
+  <link rel="icon" type="image/png" href="assets/img/screenshots/app-icon.png">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <script src="assets/js/site.js"></script>
+</head>
+<body>
+
+<header class="nav">
+  <div class="nav-inner">
+    <a class="brand" href="index.html"><img src="assets/img/screenshots/app-icon.png" alt="Orbit"><span>Orbit 轨道</span></a>
+    <nav class="nav-links" aria-label="主导航">
+      <a href="index.html"><span class="zh">首页</span><span class="en">Home</span></a>
+      <a href="features.html"><span class="zh">功能</span><span class="en">Features</span></a>
+      <a href="download.html"><span class="zh">下载</span><span class="en">Download</span></a>
+      <a href="changelog.html"><span class="zh">更新日志</span><span class="en">Changelog</span></a>
+      <a href="docs.html"><span class="zh">文档</span><span class="en">Docs</span></a>
+      <a href="https://github.com/ANIM/orbit" target="_blank" rel="noopener">GitHub</a>
+    </nav>
+    <div class="nav-tools">
+      <button class="pill-btn" type="button" data-toggle-lang aria-label="Switch language">EN</button>
+      <button class="pill-btn" type="button" data-toggle-theme aria-label="Toggle theme"></button>
+    </div>
+  </div>
+</header>
+
+<main>
+
+  <section class="section tight">
+    <div class="container reveal">
+      <p class="eyebrow"><span class="zh">更新日志</span><span class="en">Changelog</span></p>
+      <h1 style="font-size: clamp(38px, 5vw, 62px);"><span class="zh">每一步，<br><span class="grad-text">都记在这里。</span></span><span class="en">Every step,<br><span class="grad-text">written down.</span></span></h1>
+      <p class="lead" style="max-width:680px;"><span class="zh">每个版本一个文件夹、一个 Git 标签。此页面与仓库根目录的 <code>CHANGELOG.md</code> 保持同步。</span><span class="en">One folder and one Git tag per version. This page mirrors <code>CHANGELOG.md</code> at the repository root.</span></p>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top: 8px;">
+    <div class="container">
+      <div class="timeline">
+
+        <article class="release reveal">
+          <div class="release-head">
+            <h3><span class="zh">首次发布 · 点火升空</span><span class="en">First release · Liftoff</span></h3>
+            <span class="ver">v0.1.0</span>
+            <span class="date">2026-12-27</span>
+          </div>
+          <p class="sub"><span class="zh">Orbit 轨道从一个 GitHub 加速器起步，一次带来了星灵桌宠、成就徽章墙与五件专注小工具。基于 Python 3.13 + PySide6 全新重写，界面仿 macOS 系统设置，跟随系统深浅色。</span><span class="en">Orbit starts life as a GitHub accelerator — and arrives with a star-spirit desktop pet, an achievement wall and five focus tools. Rewritten from scratch in Python 3.13 + PySide6, styled after macOS System Settings, with light and dark themes that follow the system.</span></p>
+
+          <h4><span class="zh">加速内核</span><span class="en">Acceleration core</span></h4>
+          <ul>
+            <li><span class="zh">五种加速模式：hosts、DNS、PAC、系统代理、本机正向代理，另有「自动选择」按权限与证书状态智能决定</span><span class="en">Five modes: hosts, DNS, PAC, system proxy and local forward proxy, plus Auto that decides based on privileges and certificate trust</span></li>
+            <li><span class="zh">自动发现 GitHub CDN 节点，TCP + TLS 双重测速打分，失效冷却、自动换到最快可用线路</span><span class="en">Auto-discovers GitHub CDN nodes, scores them with TCP + TLS probing, cools down failures and switches to the fastest healthy line</span></li>
+            <li><span class="zh">根证书未信任时自动降级为原始 TCP 隧道透传（不解密 HTTPS），信任后启用 MITM 完整加速</span><span class="en">Without a trusted root, falls back to raw TCP tunnelling (no HTTPS decryption); with trust, enables full MITM acceleration</span></li>
+            <li><span class="zh">支持自定义线路：CDN IP、域名、SOCKS5、HTTP 代理；每条线路独立启停</span><span class="en">Custom lines: CDN IP, domain, SOCKS5 and HTTP proxy, each independently switchable</span></li>
+            <li><span class="zh">停止 / 退出 / 异常退出后下次启动自动还原 hosts、PAC、系统代理与 DNS</span><span class="en">Hosts, PAC, system proxy and DNS are restored on stop, quit, or on next launch after a crash</span></li>
+            <li><span class="zh">本机 API（127.0.0.1:38458，Bearer Token）：状态、启停、线路、成就、桌宠与事件流</span><span class="en">Local API (127.0.0.1:38458, bearer token): status, start/stop, lines, achievements, pet and event stream</span></li>
+          </ul>
+
+          <h4><span class="zh">界面</span><span class="en">Interface</span></h4>
+          <ul>
+            <li><span class="zh">macOS 系统设置风格：无边框圆角窗口、交通灯按钮、毛玻璃质感侧栏、星蓝紫（#5B6CF9 → #8C94FF）强调色</span><span class="en">macOS System Settings look: frameless rounded window, traffic-light buttons, frosted sidebar, star blue-violet accent (#5B6CF9 → #8C94FF)</span></li>
+            <li><span class="zh">首页 / 线路 / 成就 / 小工具 / 设置 五个页面；首页大圆按钮带呼吸光环动画</span><span class="en">Five pages — Home, Lines, Achievements, Tools, Settings; the big Home button breathes with a glowing ring</span></li>
+            <li><span class="zh">浅色 / 深色 / 跟随系统三选一，系统切换深浅色时自动跟随</span><span class="en">Light, dark or follow-system; follows system changes automatically</span></li>
+            <li><span class="zh">局部刷新 + 指纹比对，界面每秒刷新也几乎不占 CPU；系统托盘常驻，关闭窗口不退出</span><span class="en">Fingerprint-based partial refresh keeps CPU near zero even at one update per second; lives in the system tray, closing the window keeps it running</span></li>
+            <li><span class="zh">无边框窗口支持拖拽移动、双击标题栏最大化、右下角拖拽缩放，位置与大小自动记忆</span><span class="en">Frameless window: drag to move, double-click the title bar to maximize, resize from the bottom-right corner, geometry remembered</span></li>
+          </ul>
+
+          <h4><span class="zh">星灵小机器人 · 桌宠</span><span class="en">Starlight · desktop pet</span></h4>
+          <ul>
+            <li><span class="zh">原创矢量形象，纯代码绘制，无外部贴图；透明置顶窗口，不抢焦点</span><span class="en">Original vector character drawn purely by code with no image assets; transparent always-on-top window that never steals focus</span></li>
+            <li><span class="zh">随加速状态切换表情：待机、启动中、已加速（绿色眼睛 + 星点）、出错、打盹 Zzz</span><span class="en">Expression follows state: idle, starting, accelerating (green eyes + sparkles), error, dozing Zzz</span></li>
+            <li><span class="zh">单击说话、双击打开主界面、拖动摆放并记住位置、右键菜单快捷操作；小 / 中 / 大三档尺寸</span><span class="en">Click to talk, double-click to open Orbit, drag to place (remembered), right-click menu; small / medium / large sizes</span></li>
+          </ul>
+
+          <h4><span class="zh">成就系统</span><span class="en">Achievements</span></h4>
+          <ul>
+            <li><span class="zh">32 枚徽章、四档等级（青铜 / 白银 / 黄金 / 钻石），全部由指标数据驱动</span><span class="en">32 badges across four tiers (bronze / silver / gold / diamond), all data-driven</span></li>
+            <li><span class="zh">徽章墙：已解锁优先展示，未解锁显示进度条与当前进度；解锁时通知 + 星灵报喜</span><span class="en">Badge wall: unlocked first; locked badges show progress bars. Unlock triggers a notification and a cheer from the pet</span></li>
+            <li><span class="zh">覆盖加速启动、请求数、流量、时长、番茄钟、闹钟、秒表计次、倒计时、自定义线路、测速、桌宠互动、深夜护航等指标</span><span class="en">Tracks launches, requests, traffic, uptime, pomodoros, alarms, stopwatch laps, countdowns, custom lines, probes, pet pokes, night-owl sessions and more</span></li>
+          </ul>
+
+          <h4><span class="zh">小工具</span><span class="en">Tools</span></h4>
+          <ul>
+            <li><span class="zh">番茄钟：25 分钟专注 / 5 分钟短休 / 15 分钟长休，环形进度，四轮后建议长休，完成计入成就</span><span class="en">Pomodoro: 25-minute focus, 5-minute short break, 15-minute long break, ring progress, long break after four rounds, counts toward achievements</span></li>
+            <li><span class="zh">秒表：开始 / 暂停 / 计次 / 重置，分段与总计清晰列出</span><span class="en">Stopwatch: start, pause, lap, reset, with splits and totals</span></li>
+            <li><span class="zh">倒计时：时 / 分 / 秒自由设定，环形进度，到点响铃并通知</span><span class="en">Countdown: free h / m / s input, ring progress, chime and notification when done</span></li>
+            <li><span class="zh">时钟：大号本地时间与日期，另含北京、东京、伦敦、纽约、悉尼五座世界城市</span><span class="en">Clock: large local time and date, plus Beijing, Tokyo, London, New York and Sydney</span></li>
+            <li><span class="zh">闹钟：多个闹钟、备注、独立开关、删除；到点响铃三次并弹出提醒；数据保存在本地</span><span class="en">Alarms: multiple alarms with labels, switches and delete; rings three times with a notice; stored locally</span></li>
+            <li><span class="zh">提示音由程序实时合成钟声波形，不依赖任何音频文件</span><span class="en">Chimes are synthesised at runtime — no audio files bundled</span></li>
+          </ul>
+
+          <h4><span class="zh">打包、三端与开源</span><span class="en">Packaging, platforms and open source</span></h4>
+          <ul>
+            <li><span class="zh">Windows：PyInstaller onedir + Inno Setup 6 安装包（约 29 MB），支持普通用户安装、开机自启与干净卸载</span><span class="en">Windows: PyInstaller onedir + Inno Setup 6 installer (~29 MB), per-user install, autostart and clean uninstall</span></li>
+            <li><span class="zh">macOS / Linux：同一套源码 + 打包脚本（.app / tar.gz + 桌面启动器）；GitHub Actions 在三大平台自动自检、构建并发布 Release</span><span class="en">macOS / Linux: same source with build scripts (.app / tar.gz + desktop launcher); GitHub Actions tests, builds and publishes releases on all three platforms</span></li>
+            <li><span class="zh">仓库按版本分目录（v0.1.0/）；GPL-3.0 许可；苹果风格中英双语官网（即本网站）</span><span class="en">Versioned folders (v0.1.0/); GPL-3.0 license; Apple-style bilingual website (the one you're reading)</span></li>
+          </ul>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <h4>Orbit 轨道</h4>
+        <p><span class="zh">开源免费的 GitHub 加速器 + 星灵桌宠 + 成就系统 + 桌面小工具。简洁、明了、美观。</span><span class="en">A free, open-source GitHub accelerator with a star-spirit pet, achievements and focus tools. Simple, clear, beautiful.</span></p>
+      </div>
+      <div>
+        <h4><span class="zh">产品</span><span class="en">Product</span></h4>
+        <a href="index.html"><span class="zh">首页</span><span class="en">Home</span></a>
+        <a href="features.html"><span class="zh">功能</span><span class="en">Features</span></a>
+        <a href="download.html"><span class="zh">下载</span><span class="en">Download</span></a>
+        <a href="changelog.html"><span class="zh">更新日志</span><span class="en">Changelog</span></a>
+      </div>
+      <div>
+        <h4><span class="zh">资源</span><span class="en">Resources</span></h4>
+        <a href="docs.html"><span class="zh">使用文档</span><span class="en">Documentation</span></a>
+        <a href="https://github.com/ANIM/orbit" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://github.com/ANIM/orbit/issues" target="_blank" rel="noopener">Issues</a>
+      </div>
+      <div>
+        <h4><span class="zh">许可</span><span class="en">License</span></h4>
+        <a href="https://github.com/ANIM/orbit/blob/main/LICENSE" target="_blank" rel="noopener">GPL-3.0</a>
+        <a href="https://github.com/ANIM/orbit/releases" target="_blank" rel="noopener">Releases</a>
+        <a href="https://github.com/ANIM/orbit/actions" target="_blank" rel="noopener">Actions</a>
+      </div>
+    </div>
+    <div class="fine">
+      <span>© <span data-year>2026</span> ANIM · <span class="zh">GPL-3.0 开源许可</span><span class="en">GPL-3.0 licensed</span></span>
+      <span><span class="zh">Orbit 与 GitHub 无关联；本页插画与截图为原创。</span><span class="en">Orbit is not affiliated with GitHub. Illustrations and screenshots are original.</span></span>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
