@@ -77,7 +77,7 @@
 
 - 安装包（约 **29 MB**，普通用户权限即可安装，自动创建桌面图标与卸载项）：
   **`Orbit-Setup-0.1.0-x64.exe`**
-- 发布页：<https://github.com/ANIM/orbit/releases>
+- 发布页：<https://github.com/ANIMfefvv/orbit/releases>
 - 本地构建产物位于 `v0.1.0/build/dist-installer/Orbit-Setup-0.1.0-x64.exe`（不随仓库提交，由 Releases 分发）。
 
 ### macOS / Linux
@@ -91,7 +91,7 @@
 需要 **Python 3.11+**（推荐 3.13）与 Git。
 
 ```bash
-git clone https://github.com/ANIM/orbit.git
+git clone https://github.com/ANIMfefvv/orbit.git
 cd orbit/v0.1.0
 
 python -m venv .venv
@@ -164,7 +164,7 @@ orbit/
 
 ## 文档与网站
 
-- 官网（GitHub Pages → `docs/`）：`https://anim.github.io/orbit/`（开启 Pages 后生效）
+- 官网（GitHub Pages → `docs/`）：`https://animfefvv.github.io/orbit/`（开启 Pages 后生效）
 - 使用文档：[docs/docs.html](docs/docs.html)
 - 更新日志：[CHANGELOG.md](CHANGELOG.md)
 

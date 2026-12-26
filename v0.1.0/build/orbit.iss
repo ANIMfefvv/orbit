@@ -5,7 +5,7 @@
 #define AppExe "Orbit.exe"
 #define AppVersion "0.1.0"
 #define AppPublisher "ANIM"
-#define AppURL "https://github.com/ANIM/orbit"
+#define AppURL "https://github.com/ANIMfefvv/orbit"
 
 [Setup]
 AppId={{7B1E5C2A-4F3D-4E8B-9A61-0D2C7E5F9A10}

@@ -60,4 +60,4 @@
 - 安装向导界面仅有英文（本项目使用的 Inno Setup 未自带简体中文语言文件）。
 - 安装包与绿色版暂未做代码签名，首次运行时 Windows SmartScreen 可能提示未知发布者。
 
-[0.1.0]: https://github.com/ANIM/orbit/releases/tag/v0.1.0
+[0.1.0]: https://github.com/ANIMfefvv/orbit/releases/tag/v0.1.0

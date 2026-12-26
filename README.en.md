@@ -77,7 +77,7 @@ More screenshots and feature details live on the website: [docs/index.html](docs
 
 - Installer (~**29 MB**, per-user install, desktop icon and uninstall entry included):
   **`Orbit-Setup-0.1.0-x64.exe`**
-- Releases page: <https://github.com/ANIM/orbit/releases>
+- Releases page: <https://github.com/ANIMfefvv/orbit/releases>
 - The local build lands in `v0.1.0/build/dist-installer/Orbit-Setup-0.1.0-x64.exe` (not committed; distributed via Releases).
 
 ### macOS / Linux
@@ -91,7 +91,7 @@ Build scripts are included (macOS `.zip/.app`, Linux `.tar.gz` with a desktop la
 Requires **Python 3.11+** (3.13 recommended) and Git.
 
 ```bash
-git clone https://github.com/ANIM/orbit.git
+git clone https://github.com/ANIMfefvv/orbit.git
 cd orbit/v0.1.0
 
 python -m venv .venv
@@ -164,7 +164,7 @@ Enable it and copy the token in Settings → Advanced · Local API. Every reques
 
 ## Docs & website
 
-- Website (GitHub Pages → `docs/`): `https://anim.github.io/orbit/` (once Pages is enabled)
+- Website (GitHub Pages → `docs/`): `https://animfefvv.github.io/orbit/` (once Pages is enabled)
 - User guide: [docs/docs.html](docs/docs.html)
 - Changelog: [CHANGELOG.md](CHANGELOG.md)
 

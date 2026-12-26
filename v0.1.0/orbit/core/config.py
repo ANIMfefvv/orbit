@@ -13,7 +13,7 @@ from pathlib import Path
 VERSION = "0.1.0"
 APP_NAME = "Orbit"
 APP_TITLE = "Orbit 轨道"
-REPO_URL = "https://github.com/ANIM/orbit"
+REPO_URL = "https://github.com/ANIMfefvv/orbit"
 
 
 # ────────────────────────────── 路径 ──────────────────────────────

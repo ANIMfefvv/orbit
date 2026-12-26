@@ -4,14 +4,14 @@
 
 ## 开始之前
 
-- 先搜索现有的 [Issues](https://github.com/ANIM/orbit/issues)，避免重复。
+- 先搜索现有的 [Issues](https://github.com/ANIMfefvv/orbit/issues)，避免重复。
 - 大改动请先开一个 Feature Request 讨论方向，再动手写代码。
 - 安全问题请通过邮件私下联系维护者，不要公开提交 Issue。
 
 ## 开发环境
 
 ```bash
-git clone https://github.com/ANIM/orbit.git
+git clone https://github.com/ANIMfefvv/orbit.git
 cd orbit/v0.1.0
 python -m venv .venv
 .venv/Scripts/python -m pip install -r requirements.txt -r requirements-dev.txt   # Windows
