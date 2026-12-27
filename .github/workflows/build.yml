@@ -20,7 +20,7 @@ jobs:
     timeout-minutes: 15
     defaults:
       run:
-        working-directory: v0.1.5
+        working-directory: v0.1.6
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -30,7 +30,7 @@ jobs:
         run: |
           python -m pip install --upgrade pip
           pip install -r requirements.txt
-      - name: 核心自检（离线 12 项）
+      - name: 核心自检（离线 13 项）
         run: python -m orbit.core.selftest
       - name: UI 模块导入与编译检查（offscreen）
         run: |
@@ -43,7 +43,7 @@ jobs:
     timeout-minutes: 30
     defaults:
       run:
-        working-directory: v0.1.5
+        working-directory: v0.1.6
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -58,13 +58,13 @@ jobs:
         run: ./build/build_windows.ps1 -Python python -Iscc "C:\Program Files (x86)\Inno Setup 6\ISCC.exe"
       - name: 压缩绿色版
         shell: pwsh
-        run: Compress-Archive -Path build/dist/Orbit -DestinationPath build/dist-installer/Orbit-0.1.5-windows-x64-portable.zip -Force
+        run: Compress-Archive -Path build/dist/Orbit -DestinationPath build/dist-installer/Orbit-0.1.6-windows-x64-portable.zip -Force
       - uses: actions/upload-artifact@v4
         with:
-          name: Orbit-0.1.5-windows-x64
+          name: Orbit-0.1.6-windows-x64
           path: |
-            v0.1.5/build/dist-installer/Orbit-Setup-*.exe
-            v0.1.5/build/dist-installer/Orbit-0.1.5-windows-x64-portable.zip
+            v0.1.6/build/dist-installer/Orbit-Setup-*.exe
+            v0.1.6/build/dist-installer/Orbit-0.1.6-windows-x64-portable.zip
 
   build-macos:
     name: 打包 · macOS
@@ -72,7 +72,7 @@ jobs:
     timeout-minutes: 25
     defaults:
       run:
-        working-directory: v0.1.5
+        working-directory: v0.1.6
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -86,8 +86,8 @@ jobs:
         run: bash build/build_macos.sh
       - uses: actions/upload-artifact@v4
         with:
-          name: Orbit-0.1.5-macos
-          path: v0.1.5/build/dist-installer/orbit-0.1.5-macos-*.zip
+          name: Orbit-0.1.6-macos
+          path: v0.1.6/build/dist-installer/orbit-0.1.6-macos-*.zip
 
   build-linux:
     name: 打包 · Linux x64
@@ -95,7 +95,7 @@ jobs:
     timeout-minutes: 20
     defaults:
       run:
-        working-directory: v0.1.5
+        working-directory: v0.1.6
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -109,8 +109,8 @@ jobs:
         run: bash build/build_linux.sh
       - uses: actions/upload-artifact@v4
         with:
-          name: Orbit-0.1.5-linux-x64
-          path: v0.1.5/build/dist-installer/orbit-0.1.5-linux-*.tar.gz
+          name: Orbit-0.1.6-linux-x64
+          path: v0.1.6/build/dist-installer/orbit-0.1.6-linux-*.tar.gz
 
   release:
     name: 发布 Release（仅 tag）

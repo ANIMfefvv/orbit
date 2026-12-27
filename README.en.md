@@ -7,10 +7,10 @@
 **GitHub, at full speed.** A free, open-source GitHub accelerator,<br>
 a little star-spirit robot living on your desktop, and a set of calm focus tools.
 
-[![Version](https://img.shields.io/badge/version-0.1.5-5B6CF9?style=flat-square)](CHANGELOG.md)
+[![Version](https://img.shields.io/badge/version-0.1.6-5B6CF9?style=flat-square)](CHANGELOG.md)
 [![License](https://img.shields.io/badge/license-GPL--3.0-8C94FF?style=flat-square)](LICENSE)
 [![Platform](https://img.shields.io/badge/platform-Windows%20%7C%20macOS%20%7C%20Linux-FF7AD9?style=flat-square)](#download)
-[![Python](https://img.shields.io/badge/Python-3.13-3776AB?style=flat-square&logo=python&logoColor=white)](v0.1.5/requirements.txt)
+[![Python](https://img.shields.io/badge/Python-3.13-3776AB?style=flat-square&logo=python&logoColor=white)](v0.1.6/requirements.txt)
 
 English · [中文](README.md) · [Website](docs/index.html) · [Changelog](CHANGELOG.md) · [Docs](docs/docs.html)
 
@@ -35,7 +35,7 @@ Its interface is modelled after **macOS System Settings**: a frameless rounded w
 | | |
 | --- | --- |
 | 🚀 **Five acceleration modes** | hosts, DNS, PAC, system proxy and local forward proxy, plus Auto that decides from privileges and certificate trust |
-| 🌐 **Smart line switching** | Auto-discovers GitHub CDN nodes, scores them with TCP + TLS probes, cools down failures and switches to the fastest healthy line |
+| 🌐 **Smart line switching** | Auto-discovers GitHub CDN nodes, scores them with TCP + TLS probes, cools down failures and switches to the fastest healthy line; when no line meets the latency target it falls back to the best slower working line, and asset / avatar hosts may borrow a shared line |
 | 🔐 **Safe fallback** | Without a trusted root certificate Orbit only tunnels raw TCP (no HTTPS decryption); with trust it enables full acceleration |
 | 🧹 **Self-healing** | Stopping, quitting, or launching again after a crash restores hosts / PAC / system proxy / DNS |
 | 🩺 **Checkup & diagnosis** | One click audits leftover system settings, certificates, line authenticity (strict certificate-domain + HTTP check) and end-to-end reachability; repairs leftovers and exports a diagnostic bundle |
@@ -77,9 +77,9 @@ More screenshots and feature details live on the website: [docs/index.html](docs
 ### Windows 10 / 11 x64 installer
 
 - Installer (~**29 MB**, per-user install, desktop icon and uninstall entry included):
-  **`Orbit-Setup-0.1.5-x64.exe`**
+  **`Orbit-Setup-0.1.6-x64.exe`**
 - Releases page: <https://github.com/ANIMfefvv/orbit/releases>
-- The local build lands in `v0.1.5/build/dist-installer/Orbit-Setup-0.1.5-x64.exe` (not committed; distributed via Releases).
+- The local build lands in `v0.1.6/build/dist-installer/Orbit-Setup-0.1.6-x64.exe` (not committed; distributed via Releases).
 
 ### macOS / Linux
 
@@ -93,7 +93,7 @@ Requires **Python 3.11+** (3.13 recommended) and Git.
 
 ```bash
 git clone https://github.com/ANIMfefvv/orbit.git
-cd orbit/v0.1.5
+cd orbit/v0.1.6
 
 python -m venv .venv
 # Windows
@@ -117,9 +117,9 @@ python -m orbit.core.selftest --online   # online self-test: DNS / probing / cer
 
 | Platform | Command | Output |
 | --- | --- | --- |
-| Windows | `powershell v0.1.5/build/build_windows.ps1` | `Orbit-Setup-0.1.5-x64.exe` + `dist/Orbit/Orbit.exe` |
-| macOS | `bash v0.1.5/build/build_macos.sh` | `orbit-0.1.5-macos-<arch>.zip` |
-| Linux | `bash v0.1.5/build/build_linux.sh` | `orbit-0.1.5-linux-<arch>.tar.gz` |
+| Windows | `powershell v0.1.6/build/build_windows.ps1` | `Orbit-Setup-0.1.6-x64.exe` + `dist/Orbit/Orbit.exe` |
+| macOS | `bash v0.1.6/build/build_macos.sh` | `orbit-0.1.6-macos-<arch>.zip` |
+| Linux | `bash v0.1.6/build/build_linux.sh` | `orbit-0.1.6-linux-<arch>.tar.gz` |
 
 Windows building needs [Inno Setup 6](https://jrsoftware.org/isinfo.php) (located automatically). Install dev dependencies first: `pip install -r requirements-dev.txt`.
 
@@ -136,7 +136,7 @@ orbit/
 ├── docs/                         # Apple-style bilingual website (GitHub Pages)
 │   ├── index.html  features.html  download.html  changelog.html  docs.html
 │   └── assets/{css,js,img}
-└── v0.1.5/                       # One folder per release
+└── v0.1.6/                       # One folder per release
     ├── run.py                    # Entry point
     ├── requirements.txt / requirements-dev.txt
     ├── orbit/

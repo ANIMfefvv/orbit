@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>更新日志 — Orbit 轨道</title>
-  <meta name="description" content="Orbit 轨道更新日志：v0.1.5 新增体检与诊断（系统残留自查 / 一键修复 / 线路严格探测 / 导出诊断包），v0.1.4 修复停止卡顿与停止后 GitHub 打不开，v0.1.3 扩大线路搜索（多 DNS 并集 + 官方入口池深度搜索），v0.1.2 无感启动，v0.1.1 修复 8 个试用问题，v0.1.0 首个正式版本。">
+  <meta name="description" content="Orbit 轨道更新日志：v0.1.6 修复 GitHub 页面一直转圈打不开（线路梯队兜底 / 跨域名借道 / 超时收紧），v0.1.5 新增体检与诊断（系统残留自查 / 一键修复 / 线路严格探测 / 导出诊断包），v0.1.4 修复停止卡顿与停止后 GitHub 打不开，v0.1.3 扩大线路搜索（多 DNS 并集 + 官方入口池深度搜索），v0.1.2 无感启动，v0.1.1 修复 8 个试用问题，v0.1.0 首个正式版本。">
   <meta name="theme-color" content="#5B6CF9">
   <link rel="icon" type="image/png" href="assets/img/screenshots/app-icon.png">
   <link rel="stylesheet" href="assets/css/style.css">
@@ -43,6 +43,29 @@
   <section class="section" style="padding-top: 8px;">
     <div class="container">
       <div class="timeline">
+
+        <article class="release reveal">
+          <div class="release-head">
+            <h3><span class="zh">转圈不再 · 线路梯队兜底</span><span class="en">No more endless spinners · fallback ladder</span></h3>
+            <span class="ver">v0.1.6</span>
+            <span class="date">2026-12-27</span>
+          </div>
+          <p class="sub"><span class="zh">修掉「加速开着，GitHub 页面却一直转圈进不去」：达标 0 条时改用较慢但可用的线路兜底，没有专属线路的域名可向上游借道，死 IP 的超时也收紧了。目录为 <code>v0.1.6/</code>。</span><span class="en">Fixes “acceleration on, yet GitHub pages spin forever”: when no line meets the latency target, slower but working lines take over; hosts without their own line can borrow one; dead-IP timeouts are capped. Lives in <code>v0.1.6/</code>.</span></p>
+
+          <h4><span class="zh">修复</span><span class="en">Fixed</span></h4>
+          <ul>
+            <li><span class="zh">选路改为「线路梯队」：自身达标（≤ 上限）→ 自身较慢但活着 → 借道达标 → 借道较慢 → 系统 DNS → 直连域名；达标 0 条时仍用测速通过、证书正常的最优慢线（本机实测 157 ms 的线路照样 200 OK）</span><span class="en">Routing is now a ladder: own line within target → own slower-but-alive line → borrowed within target → borrowed slower → system DNS → direct host; with zero qualifying lines the best healthy slow line is still used (a 157 ms line returns 200 OK on this machine)</span></li>
+            <li><span class="zh">跨域名借道：api.github.com、avatars.githubusercontent.com、raw.githubusercontent.com、codeload.github.com 等与 github.com 共用 Fastly 入口的域名没有自身线路时可借用其它存活线路，由上游证书校验兜底、失败不计分不冷却；githubassets / ghcr.io / S3 直链不借道</span><span class="en">Cross-host borrowing: api / avatars / raw / codeload and other hosts sharing GitHub’s Fastly ingress can borrow another alive line when they have none of their own, guarded by upstream certificate checks and never counted against the lender; githubassets / ghcr.io / S3 links never borrow</span></li>
+            <li><span class="zh">超时收紧：借道候选 ≤ 5 s、系统 DNS / 直连兜底 ≤ 3 s；全部候选发出后按剩余预算等待，不再无限干等；重试受 20 秒总预算约束，单个资源不再静默 30 秒以上</span><span class="en">Tighter timeouts: borrowed candidates ≤ 5 s, system-DNS / direct fallbacks ≤ 3 s; once every candidate is out, waiting is bounded by the remaining budget instead of hanging; retries respect the 20 s overall budget so no single asset goes silent for 30 s+</span></li>
+            <li><span class="zh">首页在「没有达标线路但正在用备选线路」时明确显示备选线路与延迟；引擎日志与 <code>/status</code> 同步给出 fallback_line / fallback_ms / using_fallback</span><span class="en">The dashboard now shows the fallback line and its latency when no line meets the target; engine logs and <code>/status</code> expose fallback_line / fallback_ms / using_fallback</span></li>
+          </ul>
+
+          <h4><span class="zh">验证</span><span class="en">Verification</span></h4>
+          <ul>
+            <li><span class="zh">离线自检 12 → 13 项（新增线路梯队回归）；联网端到端 14/14 通过</span><span class="en">Offline self-test grows from 12 to 13 cases (new routing-ladder regression); online end-to-end passes 14/14</span></li>
+            <li><span class="zh">本机端到端（起步时达标 0 条 / 较慢 15 条）：仓库页 1.2 s 200 OK、API 666 ms、头像 896 ms（借道）、githubassets 的 4 个 JS 资源 78–363 ms 200 OK，8 个请求 0 错误</span><span class="en">End-to-end on this machine (0 qualifying / 15 slow lines at start): repo page 1.2 s 200 OK, API 666 ms, avatar 896 ms (borrowed), four githubassets JS assets 78–363 ms 200 OK, 8 requests with 0 errors</span></li>
+          </ul>
+        </article>
 
         <article class="release reveal">
           <div class="release-head">

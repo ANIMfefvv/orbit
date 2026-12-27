@@ -4,6 +4,24 @@
 格式参考 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/)，版本号遵循 [语义化版本](https://semver.org/lang/zh-CN/)。
 每个版本对应仓库中的一个文件夹与一个 Git 标签（如 `v0.1.0`）。
 
+## [0.1.6] — 2026-12-27
+
+修复「加速开着，GitHub 页面却一直转圈进不去」：线路不再因为「超过 150 ms 上限」或「该域名没有专属线路」就落到连不上的死 IP 上硬等超时。目录为 `v0.1.6/`。
+
+### 修复 Fixed
+
+- **GitHub 页面一直打不开 / 长时间转圈**：v0.1.5 的选路只认「达标线路（延迟 ≤ 上限）且域名与线路匹配」，一旦达标 0 条（本机握手延迟在 130–260 ms 抖动，150 ms 门槛下很常见），或域名本来就没有专属线路（`github.githubassets.com` 的 CSS/JS、`avatars.githubusercontent.com` 的头像），请求就落到「系统 DNS 解析出的其它 IP + 直连域名」这些连不上的候选上：每个等 8 秒超时、hedge 全部排完才放弃，外层再重试 2 次，单个资源最长可静默 30 秒以上才回 502，整页几十个资源一起挂住。
+- **新增线路梯队（`server.py::_targets`）**：候选按优先级分桶——自身达标（≤上限）> 自身「较慢但活着」> 借道达标 > 借道较慢 > 系统 DNS > 直连域名。达标 0 条时仍会用测速通过、TLS 正常、未冷却的最优慢线（本机实测 `20.27.177.113` 157 ms 照样 200 OK），不再直接放弃。
+- **跨域名借道（`config.BORROW_HOSTS`）**：`api.github.com`、`avatars.githubusercontent.com`、`raw.githubusercontent.com`、`codeload.github.com` 等与 `github.com` 共用 Fastly Anycast 入口的主机名，在没有自身线路时可以借用其它存活线路；上游证书校验（`verify_peer`）会把证书不匹配的边缘自动跳过。借道候选失败不计入线路评分与冷却，避免拖累好线路；`github.githubassets.com`、`ghcr.io`、S3 直链等必须走自己边缘的域名不借道。
+- **超时收紧**：借道候选建连超时 ≤ 5 秒（较慢的 ≤ 4 秒），系统 DNS / 直连兜底 ≤ 3 秒；`_open_conn` 全部候选发出后以剩余预算为等待上限（旧版传 `None` 会一直干等到内部超时）；`_exchange_loop` 把 20 秒总预算传给建连，重试不再把等待叠加成几十秒。
+- **界面与日志**：没有达标线路但正在用备选线路时，首页显示「暂无 ≤150 ms 达标线路 · 正在使用较慢的备选线路」而不是「无」；引擎日志改为「→ 备选「线路名」xxx ms（暂无达标线路，仍可用）」，`/status` 新增 `fallback_line` / `fallback_ms` / `using_fallback`。
+
+### 验证
+
+- 离线回归：新增 `t_line_ladder`（慢线兜底排第一且计入评分 / `githubassets` 只用自身慢线不借道 / `avatars` 借道且不记分、超时 ≤5 s / `ghcr.io` 不借用只留 3 s 兜底），离线自检 12 → 13 项全过；联网端到端 14/14 通过。
+- 本机端到端（v0.1.6 源码、proxy 模式、起步时「达标 0 条 / 较慢 15 条」）：`github.com/dulaiduwang003/Pavise-Game` 1215 ms 200 OK、`api.github.com` 666 ms 200、`avatars.githubusercontent.com` 896 ms 200（借道）、`github.githubassets.com` 的 4 个 JS 资源 78–363 ms 200 OK，8 个请求 0 错误。
+- 版本目录 `v0.1.6/`；CI 工作流、文档站点与打包脚本同步指向 0.1.6。
+
 ## [0.1.5] — 2026-12-27
 
 新增「体检与诊断」：一键自查系统残留、证书、线路真伪与端到端连通性，可顺手修复残留并导出诊断包；补齐回归测试与发布核对。目录为 `v0.1.5/`。
