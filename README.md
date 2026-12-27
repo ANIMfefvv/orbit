@@ -7,10 +7,10 @@
 **让 GitHub 一路畅通。** 一个开源免费的 GitHub 加速器，<br>
 一颗住在桌面上的星灵小机器人，再加一套陪你专注的小工具。
 
-[![Version](https://img.shields.io/badge/version-0.1.4-5B6CF9?style=flat-square)](CHANGELOG.md)
+[![Version](https://img.shields.io/badge/version-0.1.5-5B6CF9?style=flat-square)](CHANGELOG.md)
 [![License](https://img.shields.io/badge/license-GPL--3.0-8C94FF?style=flat-square)](LICENSE)
 [![Platform](https://img.shields.io/badge/platform-Windows%20%7C%20macOS%20%7C%20Linux-FF7AD9?style=flat-square)](#下载)
-[![Python](https://img.shields.io/badge/Python-3.13-3776AB?style=flat-square&logo=python&logoColor=white)](v0.1.4/requirements.txt)
+[![Python](https://img.shields.io/badge/Python-3.13-3776AB?style=flat-square&logo=python&logoColor=white)](v0.1.5/requirements.txt)
 
 中文 · [English](README.en.md) · [官网](docs/index.html) · [更新日志](CHANGELOG.md) · [使用文档](docs/docs.html)
 
@@ -38,6 +38,7 @@
 | 🌐 **智能换线** | 自动发现 GitHub CDN 节点，TCP + TLS 双重测速，失效冷却、自动切到最快可用线路 |
 | 🔐 **安全降级** | 根证书未信任时只做原始 TCP 隧道透传（不解密 HTTPS）；信任后启用完整加速 |
 | 🧹 **故障自愈** | 停止、退出或异常退出后的下次启动，自动还原 hosts / PAC / 系统代理 / DNS |
+| 🩺 **体检与诊断** | 一键自查系统残留、证书、线路真伪（严格校验证书域名 + HTTP）与端到端连通性，可一键修复残留、导出诊断包 |
 | 👾 **星灵桌宠** | 原创矢量星灵小机器人，纯代码绘制，透明置顶不抢焦点；随状态换表情，可点击、拖拽、右键互动 |
 | 🏆 **成就系统** | 四档等级徽章墙（青铜 / 白银 / 黄金 / 钻石）与隐藏成就，数据驱动、解锁即庆祝；页面只显示已解锁数量 |
 | ⏱ **五件小工具** | 番茄钟、秒表、倒计时、时钟（含五座世界城市）、闹钟——提示音实时合成，不依赖音频文件 |
@@ -76,9 +77,9 @@
 ### 直接安装（Windows 10 / 11 x64）
 
 - 安装包（约 **29 MB**，普通用户权限即可安装，自动创建桌面图标与卸载项）：
-  **`Orbit-Setup-0.1.4-x64.exe`**
+  **`Orbit-Setup-0.1.5-x64.exe`**
 - 发布页：<https://github.com/ANIMfefvv/orbit/releases>
-- 本地构建产物位于 `v0.1.4/build/dist-installer/Orbit-Setup-0.1.4-x64.exe`（不随仓库提交，由 Releases 分发）。
+- 本地构建产物位于 `v0.1.5/build/dist-installer/Orbit-Setup-0.1.5-x64.exe`（不随仓库提交，由 Releases 分发）。
 
 ### macOS / Linux
 
@@ -92,7 +93,7 @@
 
 ```bash
 git clone https://github.com/ANIMfefvv/orbit.git
-cd orbit/v0.1.4
+cd orbit/v0.1.5
 
 python -m venv .venv
 # Windows
@@ -116,9 +117,9 @@ python -m orbit.core.selftest --online   # 联网自检：DNS / 测速 / 证书 
 
 | 平台 | 命令 | 产物 |
 | --- | --- | --- |
-| Windows | `powershell v0.1.4/build/build_windows.ps1` | `Orbit-Setup-0.1.4-x64.exe` + `dist/Orbit/Orbit.exe` |
-| macOS | `bash v0.1.4/build/build_macos.sh` | `orbit-0.1.4-macos-<arch>.zip` |
-| Linux | `bash v0.1.4/build/build_linux.sh` | `orbit-0.1.4-linux-<arch>.tar.gz` |
+| Windows | `powershell v0.1.5/build/build_windows.ps1` | `Orbit-Setup-0.1.5-x64.exe` + `dist/Orbit/Orbit.exe` |
+| macOS | `bash v0.1.5/build/build_macos.sh` | `orbit-0.1.5-macos-<arch>.zip` |
+| Linux | `bash v0.1.5/build/build_linux.sh` | `orbit-0.1.5-linux-<arch>.tar.gz` |
 
 Windows 打包需要 [Inno Setup 6](https://jrsoftware.org/isinfo.php)（脚本会自动查找安装位置）。首次构建前安装开发依赖：`pip install -r requirements-dev.txt`。
 
@@ -135,7 +136,7 @@ orbit/
 ├── docs/                         # 苹果风双语官网（GitHub Pages）
 │   ├── index.html  features.html  download.html  changelog.html  docs.html
 │   └── assets/{css,js,img}
-└── v0.1.4/                       # 每个版本一个文件夹
+└── v0.1.5/                       # 每个版本一个文件夹
     ├── run.py                    # 程序入口
     ├── requirements.txt / requirements-dev.txt
     ├── orbit/

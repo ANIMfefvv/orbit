@@ -4,6 +4,32 @@
 格式参考 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/)，版本号遵循 [语义化版本](https://semver.org/lang/zh-CN/)。
 每个版本对应仓库中的一个文件夹与一个 Git 标签（如 `v0.1.0`）。
 
+## [0.1.5] — 2026-12-27
+
+新增「体检与诊断」：一键自查系统残留、证书、线路真伪与端到端连通性，可顺手修复残留并导出诊断包；补齐回归测试与发布核对。目录为 `v0.1.5/`。
+
+### 新增 Added
+
+- **体检与诊断（设置 → 体检与诊断）**：一键检查六个维度——
+  - 环境：运行环境与权限、系统代理 / PAC 是否残留指向本机 `127.0.0.1:38457`、hosts 域名块残留、38457 / 38458 端口占用、git 全局代理与 `http.sslverify=false` 残留；
+  - 残留状态：`state.json` 是运行中、另一个实例还活着，还是异常退出遗留；
+  - 证书：Orbit 根证书是否存在、是否已加入系统受信任根、剩余有效期；
+  - 线路：对最多 12 条线路做**严格探测**、统计达标线路数量；
+  - 连通性：加速运行时经本机代理 + 系统信任库实际访问 `github.com` / `api.github.com` / `raw.githubusercontent.com` / `codeload.github.com`；
+  - 运行记录：日志错误条数、上次停止耗时。
+- **线路严格探测**：不再只看 TCP + TLS 是否握手——会解析对端证书，要求 SAN 真正匹配目标域名，并发出一次 HTTP `HEAD` 要求拿到 <500 的响应。本机实测探测 12 条时当场识别出 5 条「握手成功但证书是 `*.actions.githubusercontent.com` / 不含 github.com」的假线路（旧测速会把它们当可用）。
+- **一键修复残留**：没有 Orbit 在运行时，自动按 `state.json` 快照还原系统设置、清掉没有快照可对照的孤儿 PAC / 系统代理（指向本机端口）、移除 hosts 域名块、清理 git 遗留代理与 `sslverify=false`。
+- **导出诊断包**：`orbit-data/diagnose/Orbit-diagnose-vX.Y.Z-时间.zip`，内含 `report.txt`、`report.json`、脱敏后的设置（`api_token` 打码）与最近日志，方便反馈排查。
+- **命令行入口**：`python -m orbit.core.doctor [--offline] [--fix] [--json] [--export]`；打包版 `Orbit.exe --doctor [--quick] [--fix]` 把报告写入 `orbit-data/diagnose/report-时间.txt` 并自动打开。
+- **停止耗时可量化**：日志改为「加速已停止（用时 X.XX 秒），系统设置已恢复」，体检会读取它并在超过 3 秒时给出提醒。
+
+### 测试与发布
+
+- 内核自检离线用例从 9 项增加到 12 项，新增 3 个回归：① 挂着空闲长连接时停止 < 2 秒且端口关闭；② `state.json` 残留回收（假平台验证快照被还原）且 doctor 判定 fail → 修复后 ok；③ 假证书线路（SAN 不含 github.com）必须判失败，真证书 + HTTP 200 判通过。联网端到端自检 13/13 通过。
+- 新增 `build/verify_release.py` 发布核对脚本：核对版本目录与 `config.VERSION`、README / 官网 / CHANGELOG / KNOWN_ISSUES / CI 的版本一致性、CI 的 `timeout-minutes`、本地与远程 tag、GitHub Actions 最新 run 结论、Release 的 4 个平台资产是否齐全（支持 `--offline`）。
+- CI 各 job 增加 `timeout-minutes`（自检 15 / Windows 30 / macOS 25 / Linux 20 / Release 15），避免单个平台打包卡死拖垮整个发布。
+- 版本目录 `v0.1.5/`；CI 工作流与文档站点同步指向 0.1.5。
+
 ## [0.1.4] — 2026-12-27
 
 修复「停止加速」长时间卡在「正在停止…」，以及由此导致停止后 GitHub 打不开、系统设置残留的问题。目录为 `v0.1.4/`。

@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>更新日志 — Orbit 轨道</title>
-  <meta name="description" content="Orbit 轨道更新日志：v0.1.4 修复停止卡顿与停止后 GitHub 打不开，v0.1.3 扩大线路搜索（多 DNS 并集 + 官方入口池深度搜索），v0.1.2 无感启动，v0.1.1 修复 8 个试用问题，v0.1.0 首个正式版本。">
+  <meta name="description" content="Orbit 轨道更新日志：v0.1.5 新增体检与诊断（系统残留自查 / 一键修复 / 线路严格探测 / 导出诊断包），v0.1.4 修复停止卡顿与停止后 GitHub 打不开，v0.1.3 扩大线路搜索（多 DNS 并集 + 官方入口池深度搜索），v0.1.2 无感启动，v0.1.1 修复 8 个试用问题，v0.1.0 首个正式版本。">
   <meta name="theme-color" content="#5B6CF9">
   <link rel="icon" type="image/png" href="assets/img/screenshots/app-icon.png">
   <link rel="stylesheet" href="assets/css/style.css">
@@ -43,6 +43,30 @@
   <section class="section" style="padding-top: 8px;">
     <div class="container">
       <div class="timeline">
+
+        <article class="release reveal">
+          <div class="release-head">
+            <h3><span class="zh">自查与诊断 · 哪里不对一眼看穿</span><span class="en">Self-check · see exactly what's wrong</span></h3>
+            <span class="ver">v0.1.5</span>
+            <span class="date">2026-12-27</span>
+          </div>
+          <p class="sub"><span class="zh">新增「体检与诊断」：一键自查系统残留、证书、线路真伪与端到端连通性，可顺手修复残留并导出诊断包。目录为 <code>v0.1.5/</code>。</span><span class="en">New “Checkup &amp; Diagnosis”: one click audits leftover system settings, certificates, line authenticity and end-to-end reachability, repairs leftovers, and exports a diagnostic bundle. Lives in <code>v0.1.5/</code>.</span></p>
+
+          <h4><span class="zh">新增</span><span class="en">Added</span></h4>
+          <ul>
+            <li><span class="zh">设置页「体检与诊断」一键体检六个维度：环境（系统代理 / PAC 是否残留指向 127.0.0.1:38457、hosts 残留、端口占用、git 代理与 sslverify 残留）、残留状态 state.json、根证书信任与有效期、线路严格探测、经代理访问 GitHub 的连通性、日志错误与上次停止耗时</span><span class="en">One-click checkup in Settings across six areas: environment (leftover proxy / PAC pointing at 127.0.0.1:38457, hosts leftovers, busy ports, git proxy and sslverify leftovers), leftover state.json, root certificate trust and expiry, strict line probing, reachability through the proxy, log errors and last stop duration</span></li>
+            <li><span class="zh">线路严格探测：解析对端证书要求 SAN 真正匹配目标域名，并发出一次 HTTP HEAD 要求拿到 &lt;500 响应——本机实测探测 12 条当场识别出 5 条证书不对的假线路</span><span class="en">Strict line probing: parses the peer certificate, requires the SAN to really match the target domain and issues an HTTP HEAD expecting a &lt;500 response — on this machine 5 fake lines were caught out of 12 probed</span></li>
+            <li><span class="zh">一键修复残留：按 state.json 快照还原系统设置、清掉孤儿 PAC / 系统代理、移除 hosts 域名块、清理 git 遗留代理与 sslverify=false</span><span class="en">One-click repair: restores system settings from the state.json snapshot, clears orphan PAC / system proxy entries, removes the hosts block and cleans leftover git proxies and sslverify=false</span></li>
+            <li><span class="zh">导出诊断包 zip（体检报告 + 脱敏设置 + 最近日志）；命令行 <code>python -m orbit.core.doctor</code> 与打包版 <code>Orbit.exe --doctor</code></span><span class="en">Export a diagnostic zip (report, sanitised settings, recent logs); CLI <code>python -m orbit.core.doctor</code> and <code>Orbit.exe --doctor</code> in the packaged build</span></li>
+            <li><span class="zh">停止日志现在记录用时（如「加速已停止（用时 0.43 秒）」），体检会读取并在超过 3 秒时提醒</span><span class="en">The stop log now records how long it took, and the checkup flags anything over 3 seconds</span></li>
+          </ul>
+
+          <h4><span class="zh">测试与发布</span><span class="en">Testing &amp; release</span></h4>
+          <ul>
+            <li><span class="zh">内核自检离线 9 项 → 12 项：新增空闲长连接下停止 &lt; 2 秒、state.json 残留回收与修复、假证书线路必须判失败三个回归用例；联网端到端 13/13 通过</span><span class="en">Offline self-test grows from 9 to 12 cases: stop under 2 s with idle keep-alive connections, leftover state.json recovery and repair, and fake-certificate lines must fail; online end-to-end passes 13/13</span></li>
+            <li><span class="zh">新增发布核对脚本 <code>build/verify_release.py</code>；CI 各 job 增加 timeout-minutes，单个平台卡死不再拖垮整个发布</span><span class="en">New release verifier <code>build/verify_release.py</code>; every CI job now has timeout-minutes so one stuck platform can no longer sink a release</span></li>
+          </ul>
+        </article>
 
         <article class="release reveal">
           <div class="release-head">
