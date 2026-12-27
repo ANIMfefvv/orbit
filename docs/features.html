@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>功能 — Orbit 轨道</title>
-  <meta name="description" content="Orbit 轨道功能详解：五种加速模式、智能测速自动换线、证书与安全、32 枚成就徽章、五件专注小工具、星灵小机器人桌宠、本机 API。">
+  <meta name="description" content="Orbit 轨道功能详解：五种加速模式、智能测速自动换线（延迟上限 150 ms）、证书与安全、四档成就徽章与隐藏成就、五件专注小工具、星灵小机器人桌宠、本机 API。">
   <meta name="theme-color" content="#5B6CF9">
   <link rel="icon" type="image/png" href="assets/img/screenshots/app-icon.png">
   <link rel="stylesheet" href="assets/css/style.css">
@@ -139,10 +139,11 @@
     <div class="container split">
       <div class="reveal">
         <p class="eyebrow"><span class="zh">成就系统</span><span class="en">Achievements</span></p>
-        <h2><span class="zh">32 枚徽章，<br>四档等级。</span><span class="en">32 badges,<br>four tiers.</span></h2>
+        <h2><span class="zh">徽章墙，<br>还有隐藏成就。</span><span class="en">A badge wall,<br>plus hidden ones.</span></h2>
         <p class="sub"><span class="zh">从「第一次启动加速」到「累计传输 10 GB」，从「完成第一个番茄钟」到「累计专注 100 小时」——所有指标由数据驱动，解锁记录保存在本地 <code>orbit-data/achiev_state.json</code>。</span><span class="en">From "first boost" to "10 GB transferred", from "first pomodoro" to "100 hours of focus" — every metric is data-driven, and unlocks are stored locally in <code>orbit-data/achiev_state.json</code>.</span></p>
         <ul class="feature-list">
           <li><span class="zh">铜 / 银 / 金 / 钻四档徽章配色，未解锁也能看到进度条</span><span class="en">Bronze / silver / gold / diamond colours, with progress bars on locked badges</span></li>
+          <li><span class="zh">页面只显示已解锁数量；隐藏成就不提前显示，达成后自动现身</span><span class="en">Only the unlocked count is shown; hidden achievements stay secret until earned, then appear on their own</span></li>
           <li><span class="zh">解锁时弹出桌面通知，星灵也会替你高兴</span><span class="en">A desktop notice pops up on unlock, and the pet cheers with you</span></li>
           <li><span class="zh">「深夜护航」：凌晨 0–5 点启动加速解锁</span><span class="en">"Night owl": start accelerating between 00:00 and 05:00 to unlock</span></li>
         </ul>

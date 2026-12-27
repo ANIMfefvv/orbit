@@ -34,7 +34,7 @@
 
   <section class="section tight">
     <div class="container reveal">
-      <p class="eyebrow"><span class="zh">文档 · v0.1.0</span><span class="en">Documentation · v0.1.0</span></p>
+      <p class="eyebrow"><span class="zh">文档 · v0.1.1</span><span class="en">Documentation · v0.1.1</span></p>
       <h1 style="font-size: clamp(38px, 5vw, 56px);"><span class="zh">使用文档</span><span class="en">User guide</span></h1>
       <p class="lead" style="max-width:680px;"><span class="zh">从第一次点开到深入本机 API，你需要知道的都在这一页。</span><span class="en">From your very first click to the local API — everything you need is on this page.</span></p>
     </div>
@@ -106,6 +106,7 @@
           <li><span class="zh">「使用中」标签：当前加速正在使用的线路。</span><span class="en">"In use" tag: the line currently carrying your traffic.</span></li>
           <li><span class="zh">「添加线路」：支持 CDN IP、域名、SOCKS5、HTTP 代理四种类型；自定义线路可删除、可单独停用。</span><span class="en">Add line: CDN IP, domain, SOCKS5 or HTTP proxy; custom lines can be removed or disabled individually.</span></li>
           <li><span class="zh">「刷新线路间隔」（设置 → 常规）：默认每 30 秒重新测速一次，范围 10–600 秒。</span><span class="en">Probe interval (Settings → General): re-probes every 30 s by default, adjustable 10–600 s.</span></li>
+          <li><span class="zh">「线路延迟上限」（设置 → 常规）：默认 150 毫秒，超出上限的线路会标为「过慢」且不参与自动加速；没有达标线路时界面会提示并每 8 秒加快重测。如果本地到 GitHub 普遍高于上限，可以把它调高（20–2000 毫秒）。</span><span class="en">Latency cap (Settings → General): 150 ms by default. Lines above the cap are marked slow and never used for acceleration; when nothing qualifies, Orbit says so and re-probes every 8 s. If your local latency to GitHub is naturally higher, raise the cap (20–2000 ms).</span></li>
         </ul>
 
         <h2 id="pet"><span class="zh">5 · 星灵桌宠</span><span class="en">5 · The star-spirit pet</span></h2>
@@ -113,18 +114,18 @@
           <li><span class="zh">单击：说一句随机的话，并冒出一个气泡。</span><span class="en">Click: says something and pops a speech bubble.</span></li>
           <li><span class="zh">双击：打开 Orbit 主界面。</span><span class="en">Double-click: opens Orbit.</span></li>
           <li><span class="zh">按住拖动：摆到任意位置，下次启动还在原地。</span><span class="en">Drag: put it anywhere; it stays there next time.</span></li>
-          <li><span class="zh">右键：打开主界面、立即加速 / 停止加速、隐藏桌宠、退出 Orbit。</span><span class="en">Right-click: open Orbit, start / stop acceleration, hide the pet, quit Orbit.</span></li>
+          <li><span class="zh">右键：打开主界面、立即加速 / 停止加速、「小工具」子菜单（番茄钟 / 秒表 / 倒计时 / 时钟 / 闹钟，点击直达）、隐藏桌宠、退出 Orbit。托盘图标的右键菜单同样提供这些入口。</span><span class="en">Right-click: open Orbit, start / stop acceleration, a Tools submenu (pomodoro, stopwatch, countdown, clock, alarm — one click away), hide the pet, quit Orbit. The tray icon's menu offers the same entries.</span></li>
           <li><span class="zh">设置 → 桌宠：开关显示、选择小 / 中 / 大尺寸。</span><span class="en">Settings → Pet: show or hide it and pick small / medium / large.</span></li>
         </ul>
 
         <h2 id="tools"><span class="zh">6 · 成就与小工具</span><span class="en">6 · Achievements &amp; tools</span></h2>
-        <p><span class="zh">成就共有 32 枚，分为青铜、白银、黄金、钻石四档。它们由以下指标自动累计，不需要任何额外操作：</span><span class="en">There are 32 badges across bronze, silver, gold and diamond. They accumulate automatically from these metrics:</span></p>
+        <p><span class="zh">成就徽章分为青铜、白银、黄金、钻石四档，还藏着 6 枚隐藏成就——未解锁时不会显示，达成后自动现身。成就页只显示「已解锁 N 项」，不显示总数。以下指标会自动累计，不需要任何额外操作：</span><span class="en">Achievement badges come in four tiers (bronze, silver, gold and diamond), plus six hidden achievements that stay invisible until earned and then show up on their own. The page only shows "N unlocked" rather than a total. These metrics accumulate automatically:</span></p>
         <div class="table-wrap">
           <table>
             <thead><tr><th><span class="zh">来源</span><span class="en">Source</span></th><th><span class="zh">指标</span><span class="en">Metrics</span></th></tr></thead>
             <tbody>
-              <tr><td><span class="zh">加速引擎</span><span class="en">Engine</span></td><td><span class="zh">启动次数、请求数、传输流量、累计加速秒数、测速次数、自定义线路数、凌晨 0–5 点启动（深夜护航）</span><span class="en">Launches, requests, bytes transferred, seconds accelerated, probes, custom lines, launches between 00:00–05:00 (night owl)</span></td></tr>
-              <tr><td><span class="zh">小工具</span><span class="en">Tools</span></td><td><span class="zh">完成番茄钟、创建闹钟、秒表计次、完成倒计时</span><span class="en">Pomodoros finished, alarms created, stopwatch laps, countdowns finished</span></td></tr>
+              <tr><td><span class="zh">加速引擎</span><span class="en">Engine</span></td><td><span class="zh">启动次数、请求数、传输流量、累计加速秒数、测速次数、自定义线路数、凌晨 0–5 点启动（深夜护航）；隐藏成就还留意清晨 5–7 点启动、使用达标线路加速等</span><span class="en">Launches, requests, bytes transferred, seconds accelerated, probes, custom lines, launches between 00:00–05:00 (night owl); hidden achievements also watch dawn launches (05:00–07:00) and accelerating on a qualifying line</span></td></tr>
+              <tr><td><span class="zh">小工具</span><span class="en">Tools</span></td><td><span class="zh">完成番茄钟、创建闹钟、秒表计次、完成倒计时（隐藏成就还会留意凌晨完成的番茄钟、1 小时以上的倒计时等）</span><span class="en">Pomodoros finished, alarms created, stopwatch laps, countdowns finished (hidden ones also notice late-night pomodoros, countdowns of an hour or more…)</span></td></tr>
               <tr><td><span class="zh">星灵桌宠</span><span class="en">Pet</span></td><td><span class="zh">点击次数</span><span class="en">Clicks</span></td></tr>
             </tbody>
           </table>
@@ -142,7 +143,7 @@ curl -H "Authorization: Bearer $TOKEN" http://127.0.0.1:38458/pet</code></pre>
         <div class="callout"><span class="zh">API 只监听 127.0.0.1，外部网络无法访问；端口可在设置里查看（默认 38458）。</span><span class="en">The API binds 127.0.0.1 only — unreachable from the network. The port (default 38458) is shown in Settings.</span></div>
 
         <h2 id="data"><span class="zh">8 · 数据目录与日志</span><span class="en">8 · Data &amp; logs</span></h2>
-        <p><span class="zh">源码运行时数据在 <code>v0.1.0/orbit-data/</code>；安装版在程序目录旁的 <code>orbit-data/</code>（也可用环境变量 <code>ORBIT_HOME</code> 指定）。可在「设置 → 关于 → 打开日志目录」直接打开。</span><span class="en">From source, data lives in <code>v0.1.0/orbit-data/</code>; the installed app keeps it in <code>orbit-data/</code> beside the executable (override with the <code>ORBIT_HOME</code> environment variable). Open it from Settings → About → Open data folder.</span></p>
+        <p><span class="zh">源码运行时数据在 <code>v0.1.1/orbit-data/</code>；安装版在程序目录旁的 <code>orbit-data/</code>（也可用环境变量 <code>ORBIT_HOME</code> 指定）。可在「设置 → 关于 → 打开日志目录」直接打开。</span><span class="en">From source, data lives in <code>v0.1.1/orbit-data/</code>; the installed app keeps it in <code>orbit-data/</code> beside the executable (override with the <code>ORBIT_HOME</code> environment variable). Open it from Settings → About → Open data folder.</span></p>
         <div class="table-wrap">
           <table>
             <thead><tr><th><span class="zh">文件</span><span class="en">File</span></th><th><span class="zh">内容</span><span class="en">Contents</span></th></tr></thead>
@@ -161,7 +162,7 @@ curl -H "Authorization: Bearer $TOKEN" http://127.0.0.1:38458/pet</code></pre>
 ├── README.md / README.en.md / LICENSE / CHANGELOG.md
 ├── .github/workflows/build.yml      # 自检 + 三端构建 + Release 发布
 ├── docs/                            # 本官网（GitHub Pages）
-└── v0.1.0/                          # 每个版本一个文件夹
+└── v0.1.1/                          # 每个版本一个文件夹
     ├── run.py                       # 入口（python run.py [--hidden]）
     ├── requirements.txt / requirements-dev.txt
     ├── orbit/

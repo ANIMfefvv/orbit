@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>更新日志 — Orbit 轨道</title>
-  <meta name="description" content="Orbit 轨道更新日志：v0.1.0 首个正式版本的全部内容。">
+  <meta name="description" content="Orbit 轨道更新日志：v0.1.1 修复试用反馈的 8 个问题，v0.1.0 首个正式版本的全部内容。">
   <meta name="theme-color" content="#5B6CF9">
   <link rel="icon" type="image/png" href="assets/img/screenshots/app-icon.png">
   <link rel="stylesheet" href="assets/css/style.css">
@@ -43,6 +43,27 @@
   <section class="section" style="padding-top: 8px;">
     <div class="container">
       <div class="timeline">
+
+        <article class="release reveal">
+          <div class="release-head">
+            <h3><span class="zh">细节打磨 · 更稳、更顺、更好看</span><span class="en">Polish pass · steadier, smoother, prettier</span></h3>
+            <span class="ver">v0.1.1</span>
+            <span class="date">2026-12-27</span>
+          </div>
+          <p class="sub"><span class="zh">修复 v0.1.0 试用反馈的 8 个问题，并打磨了右键菜单与输入体验。目录为 <code>v0.1.1/</code>，<code>v0.1.0/</code> 原样保留。</span><span class="en">Fixes all eight issues reported from trying v0.1.0, and polishes the right-click menus and input experience. Lives in <code>v0.1.1/</code>; <code>v0.1.0/</code> stays untouched.</span></p>
+
+          <h4><span class="zh">修复</span><span class="en">Fixed</span></h4>
+          <ul>
+            <li><span class="zh">界面右侧不再被裁切：长文本自动省略、悬停看全文，各页面关闭横向滚动条，窄窗口下不再横向溢出</span><span class="en">No more clipped content: long text ellipses with a full-text tooltip, all pages drop horizontal scrollbars, no sideways overflow in narrow windows</span></li>
+            <li><span class="zh">开启加速后可以正常访问 github.com：上游 TLS 握手遵循域名连接规则（github.com 不带 SNI），线路测速与实际连接保持一致，线路切换时自动清空连接池</span><span class="en">GitHub loads again while accelerating: upstream TLS follows per-domain rules (no SNI for github.com), line probing matches real connections, and the pool clears on line switches</span></li>
+            <li><span class="zh">首页加速按钮光环改为约 60 fps 时间驱动的平滑缓动，启停时不再生硬</span><span class="en">The Home glowing ring now eases smoothly at ~60 fps instead of snapping</span></li>
+            <li><span class="zh">线路延迟上限默认 150 ms：超限线路标为「过慢」且不参与自动加速；无达标线路时提示并每 8 秒加快重测；上限可在设置中调整（20–2000 ms）</span><span class="en">Latency cap set to 150 ms by default: slower lines are marked slow and never used; when none qualify Orbit says so and re-probes every 8 s; cap adjustable (20–2000 ms)</span></li>
+            <li><span class="zh">数字输入框单位移到框外，选中数字时不会连「秒 / 分 / 时」一起被选上</span><span class="en">Number inputs move their unit outside the box, so selecting a number no longer grabs the unit</span></li>
+            <li><span class="zh">成就页只显示「已解锁 N 项」，不显示总数；新增 6 枚隐藏成就，未解锁时不显示，达成后自动现身</span><span class="en">Achievements page shows only "N unlocked" with no total; six hidden achievements stay secret until earned, then appear on their own</span></li>
+            <li><span class="zh">桌宠与托盘右键菜单新增「小工具」子菜单：番茄钟 / 秒表 / 倒计时 / 时钟 / 闹钟，一键直达</span><span class="en">Pet and tray right-click menus gain a Tools submenu: pomodoro, stopwatch, countdown, clock and alarm in one click</span></li>
+            <li><span class="zh">右键菜单改为 macOS 风格圆角卡片，跟随主题配色，带图标、悬停胶囊高亮与子菜单箭头</span><span class="en">Right-click menus become macOS-style rounded cards that follow the theme, with icons, capsule highlights and submenu arrows</span></li>
+          </ul>
+        </article>
 
         <article class="release reveal">
           <div class="release-head">

@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Orbit 轨道 — GitHub 加速器 · 星灵桌宠 · 桌面小工具</title>
-  <meta name="description" content="Orbit 轨道：开源免费（GPL-3.0）的 GitHub 加速器，自带原创星灵小机器人桌宠、32 枚成就徽章与番茄钟 / 秒表 / 倒计时 / 时钟 / 闹钟，界面仿 macOS 系统设置，简洁、明了、美观。">
+  <meta name="description" content="Orbit 轨道：开源免费（GPL-3.0）的 GitHub 加速器，自带原创星灵小机器人桌宠、成就徽章墙（含隐藏成就）与番茄钟 / 秒表 / 倒计时 / 时钟 / 闹钟，界面仿 macOS 系统设置，简洁、明了、美观。">
   <meta name="theme-color" content="#5B6CF9">
   <meta property="og:title" content="Orbit 轨道 — 让 GitHub 一路畅通">
   <meta property="og:description" content="开源免费的 GitHub 加速器 + 星灵桌宠 + 成就系统 + 桌面小工具。">
@@ -40,7 +40,7 @@
     <div class="container">
       <div class="hero-grid">
         <div>
-          <p class="eyebrow"><span class="zh">Orbit 轨道 · v0.1.0 正式发布</span><span class="en">Orbit · v0.1.0 is here</span></p>
+          <p class="eyebrow"><span class="zh">Orbit 轨道 · v0.1.1 正式发布</span><span class="en">Orbit · v0.1.1 is here</span></p>
           <h1><span class="zh">让 GitHub<br><span class="grad-text">一路畅通。</span></span><span class="en">GitHub,<br><span class="grad-text">at full speed.</span></span></h1>
           <p class="lead">
             <span class="zh">一个开源免费的 GitHub 加速器，一颗住在桌面上的星灵小机器人，再加一套陪你专注的小工具——简洁、明了、不臃肿。</span>
@@ -111,8 +111,8 @@
         </article>
         <article class="card reveal">
           <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7.5 4.2h9v5.2a4.5 4.5 0 0 1-9 0V4.2z"/><path d="M7.5 6H4.6v1.3a3 3 0 0 0 3 3M16.5 6h2.9v1.3a3 3 0 0 1-3 3"/><path d="M12 13.9v3.6M8.4 20.2h7.2"/></svg></div>
-          <h3><span class="zh">32 枚成就徽章</span><span class="en">32 achievement badges</span></h3>
-          <p><span class="zh">第一次启动、第一次加速、专注 25 分钟、深夜护航……四档等级徽章墙，数据驱动、进度可见，慢慢点亮它们。</span><span class="en">First launch, first boost, a 25-minute focus, a midnight session… A four-tier badge wall with visible progress, just waiting to light up.</span></p>
+          <h3><span class="zh">成就徽章墙</span><span class="en">Achievement badge wall</span></h3>
+          <p><span class="zh">第一次启动、第一次加速、专注 25 分钟、深夜护航……四档等级徽章墙，还藏着 6 枚隐藏成就，达成后才会现身。</span><span class="en">First launch, first boost, a 25-minute focus, a midnight session… A four-tier badge wall — plus six hidden badges that only appear once earned.</span></p>
         </article>
         <article class="card reveal">
           <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13.4" r="7.2"/><path d="M12 9.6v3.8l2.4 1.6M9.6 3.4h4.8M12 3.4v2.8"/></svg></div>
@@ -160,7 +160,7 @@
         <h2><span class="zh">每一次坚持，<br>都值得一枚徽章。</span><span class="en">Every streak deserves<br>a badge.</span></h2>
         <p class="sub"><span class="zh">不需要你刻意刷：启动加速、传输数据、完成番茄钟、建一个闹钟、给星灵挠痒痒……进度会自动累计。徽章墙会按「已解锁 / 进行中」排序，未解锁的也能看到进度条。</span><span class="en">No grinding required: launching acceleration, moving data, finishing a pomodoro, setting an alarm, poking the pet — progress adds up on its own. The wall puts unlocked badges first, and locked ones still show their progress.</span></p>
         <ul class="feature-list">
-          <li><span class="zh">32 枚徽章，四档等级，数据驱动</span><span class="en">32 badges, four tiers, fully data-driven</span></li>
+          <li><span class="zh">四档徽章 + 隐藏成就，数据驱动</span><span class="en">Four-tier badges plus hidden achievements, fully data-driven</span></li>
           <li><span class="zh">解锁瞬间：右下角通知 + 星灵报喜</span><span class="en">On unlock: a desktop notification and the pet cheers</span></li>
           <li><span class="zh">成就进度通过本机 API 也能读到</span><span class="en">Progress is readable via the local API, too</span></li>
         </ul>
@@ -231,11 +231,11 @@
       <div class="center reveal">
         <p class="eyebrow"><span class="zh">开源 · GPL-3.0</span><span class="en">Open source · GPL-3.0</span></p>
         <h2><span class="zh">每一个版本，<br>都住在自己的文件夹里。</span><span class="en">Every version lives<br>in its own folder.</span></h2>
-        <p class="lead"><span class="zh">仓库按版本号分目录（<code>v0.1.0/</code>），代码、打包脚本、CI 工作流全部公开；GitHub Actions 自动完成自检、三端构建并发布 Release。</span><span class="en">The repository keeps one folder per version (<code>v0.1.0/</code>). Code, build scripts and CI workflows are all public; GitHub Actions runs the self-test, builds all three platforms and publishes releases.</span></p>
+        <p class="lead"><span class="zh">仓库按版本号分目录（<code>v0.1.1/</code>），代码、打包脚本、CI 工作流全部公开；GitHub Actions 自动完成自检、三端构建并发布 Release。</span><span class="en">The repository keeps one folder per version (<code>v0.1.1/</code>). Code, build scripts and CI workflows are all public; GitHub Actions runs the self-test, builds all three platforms and publishes releases.</span></p>
       </div>
       <div class="stats">
         <div class="stat reveal"><b>5</b><span><span class="zh">种加速模式 + 自动</span><span class="en">modes + Auto</span></span></div>
-        <div class="stat reveal"><b>32</b><span><span class="zh">枚数据驱动成就徽章</span><span class="en">data-driven achievements</span></span></div>
+        <div class="stat reveal"><b>32+6</b><span><span class="zh">枚徽章（含隐藏成就）</span><span class="en">badges incl. hidden ones</span></span></div>
         <div class="stat reveal"><b>5</b><span><span class="zh">件桌面小工具</span><span class="en">desktop tools</span></span></div>
         <div class="stat reveal"><b>1</b><span><span class="zh">只原创星灵小机器人</span><span class="en">original star-spirit pet</span></span></div>
       </div>
@@ -247,7 +247,7 @@
     <div class="container">
       <div class="cta-band reveal">
         <h2><span class="zh">准备好起飞了吗？</span><span class="en">Ready for liftoff?</span></h2>
-        <p class="lead"><span class="zh">下载 Orbit 轨道 v0.1.0，或者直接从源码运行——它是免费的，也会一直免费。</span><span class="en">Download Orbit v0.1.0, or run it straight from source. It's free, and it always will be.</span></p>
+        <p class="lead"><span class="zh">下载 Orbit 轨道 v0.1.1，或者直接从源码运行——它是免费的，也会一直免费。</span><span class="en">Download Orbit v0.1.1, or run it straight from source. It's free, and it always will be.</span></p>
         <div class="btn-row center">
           <a class="btn btn-primary" href="download.html"><span class="zh">前往下载</span><span class="en">Download</span></a>
           <a class="btn btn-secondary" href="docs.html"><span class="zh">阅读文档</span><span class="en">Read the docs</span></a>
