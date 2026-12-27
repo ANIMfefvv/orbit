@@ -102,7 +102,7 @@ def check_git_tag(tag: str) -> tuple[bool, str]:
     rc, out, _ = _git("tag", "-l", tag)
     if rc != 0 or out.strip() != tag:
         return False, f"本地没有 tag {tag}"
-    rc2, sha, _ = _git("rev-list", "-n", "1", tag)
+    rc2, sha, _ = _git("rev-list", "-n", "1", f"refs/tags/{tag}")
     if rc2 != 0 or not sha:
         return False, f"无法解析 tag {tag} 的提交"
     rc3, _head, _ = _git("merge-base", "--is-ancestor", sha, "HEAD")
@@ -125,7 +125,7 @@ def _repo_slug() -> str:
 
 
 def check_remote_tag(tag: str) -> tuple[bool, str]:
-    rc, out, err = _git("ls-remote", "--tags", "origin", f"refs/tags/{tag}")
+    rc, out, err = _git("ls-remote", "--tags", "origin", f"refs/tags/{tag}", timeout=45.0)
     if rc != 0:
         return False, f"git ls-remote 失败：{err[:120]}"
     return (bool(out.strip()), "远程 origin 已有该 tag" if out.strip() else f"远程 origin 还没有 tag {tag}（未推送）")
@@ -133,12 +133,14 @@ def check_remote_tag(tag: str) -> tuple[bool, str]:
 
 def check_actions(tag: str) -> tuple[bool, str]:
     slug = _repo_slug()
-    rc, sha, _ = _git("rev-list", "-n", "1", tag)
+    rc, sha, _ = _git("rev-list", "-n", "1", f"refs/tags/{tag}")
     try:
         data = _http_json(f"https://api.github.com/repos/{slug}/actions/runs?event=push&per_page=30")
     except Exception as exc:
         return False, f"查询 GitHub Actions 失败：{exc}"
-    runs = [r for r in data.get("workflow_runs", []) if r.get("head_sha") == sha or r.get("head_branch") == tag]
+    runs = [r for r in data.get("workflow_runs", []) if r.get("head_branch") == tag]
+    if not runs:  # 兜底：按提交 SHA 找（tag run 已被清理时）
+        runs = [r for r in data.get("workflow_runs", []) if r.get("head_sha") == sha]
     if not runs:
         return False, f"GitHub Actions 没有 tag {tag}（{sha[:7]}）触发的 run"
     runs.sort(key=lambda r: r.get("created_at") or "", reverse=True)
