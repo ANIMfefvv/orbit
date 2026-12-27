@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>更新日志 — Orbit 轨道</title>
-  <meta name="description" content="Orbit 轨道更新日志：v0.1.1 修复试用反馈的 8 个问题，v0.1.0 首个正式版本的全部内容。">
+  <meta name="description" content="Orbit 轨道更新日志：v0.1.2 无感启动（消除黑框闪窗与多余弹窗），v0.1.1 修复试用反馈的 8 个问题，v0.1.0 首个正式版本的全部内容。">
   <meta name="theme-color" content="#5B6CF9">
   <link rel="icon" type="image/png" href="assets/img/screenshots/app-icon.png">
   <link rel="stylesheet" href="assets/css/style.css">
@@ -43,6 +43,22 @@
   <section class="section" style="padding-top: 8px;">
     <div class="container">
       <div class="timeline">
+
+        <article class="release reveal">
+          <div class="release-head">
+            <h3><span class="zh">无感启动 · 静默如它本该如此</span><span class="en">Silent launch · the way it should be</span></h3>
+            <span class="ver">v0.1.2</span>
+            <span class="date">2026-12-27</span>
+          </div>
+          <p class="sub"><span class="zh">启动和操作时不再闪现任何黑框与多余弹窗，并修好首页累计用量长数值被省略的小问题。目录为 <code>v0.1.2/</code>。</span><span class="en">No more flashing console windows or stray prompts when launching or switching modes, plus a fix for clipped long values on the Home usage card. Lives in <code>v0.1.2/</code>.</span></p>
+
+          <h4><span class="zh">修复与优化</span><span class="en">Fixed &amp; improved</span></h4>
+          <ul>
+            <li><span class="zh">所有子进程（git / powershell / ipconfig / certutil）静默运行，不再闪现黑色命令行窗口</span><span class="en">All helper processes (git, powershell, ipconfig, certutil) run silently with no flashing console windows</span></li>
+            <li><span class="zh">启动加速时不再自动调起证书安装确认框：普通用户走 PAC / 系统代理即可安静加速；需要 hosts / DNS 或完整加速时在「设置 → 证书与安全」手动安装一次即可</span><span class="en">Starting acceleration no longer triggers a certificate confirmation prompt: PAC / system proxy works silently; install the certificate once from Settings → Certificate &amp; Security when you want hosts / DNS or full acceleration</span></li>
+            <li><span class="zh">首页「累计用量」改为 2×2 排布，像「10 分 1 秒」这样的长数值不再被省略</span><span class="en">Home cumulative usage switches to a 2×2 grid so values like "10 min 1 s" are no longer truncated</span></li>
+          </ul>
+        </article>
 
         <article class="release reveal">
           <div class="release-head">
