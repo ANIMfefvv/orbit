@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>更新日志 — Orbit 轨道</title>
-  <meta name="description" content="Orbit 轨道更新日志：v0.1.3 扩大线路搜索（多 DNS 并集 + 官方入口池深度搜索），v0.1.2 无感启动，v0.1.1 修复 8 个试用问题，v0.1.0 首个正式版本。">
+  <meta name="description" content="Orbit 轨道更新日志：v0.1.4 修复停止卡顿与停止后 GitHub 打不开，v0.1.3 扩大线路搜索（多 DNS 并集 + 官方入口池深度搜索），v0.1.2 无感启动，v0.1.1 修复 8 个试用问题，v0.1.0 首个正式版本。">
   <meta name="theme-color" content="#5B6CF9">
   <link rel="icon" type="image/png" href="assets/img/screenshots/app-icon.png">
   <link rel="stylesheet" href="assets/css/style.css">
@@ -43,6 +43,22 @@
   <section class="section" style="padding-top: 8px;">
     <div class="container">
       <div class="timeline">
+
+        <article class="release reveal">
+          <div class="release-head">
+            <h3><span class="zh">一秒停止 · 干净收尾</span><span class="en">Instant stop · clean handover</span></h3>
+            <span class="ver">v0.1.4</span>
+            <span class="date">2026-12-27</span>
+          </div>
+          <p class="sub"><span class="zh">修掉「停止加速」卡在「正在停止…」30 秒的问题，以及停止后系统设置残留、GitHub 打不开的问题。目录为 <code>v0.1.4/</code>。</span><span class="en">Fixes the stop button stalling on “Stopping…” for 30 s, plus the leftover system settings that left GitHub unreachable after a stop. Lives in <code>v0.1.4/</code>.</span></p>
+
+          <h4><span class="zh">修复</span><span class="en">Fixed</span></h4>
+          <ul>
+            <li><span class="zh">停止时先取消并强制断开所有残留客户端连接（Python 3.13 直接 abort_clients），wait_closed 最多等 1.5 秒；实测挂着 2 条浏览器空闲长连接时停止只需 0.29 秒（之前 ≥15 秒）</span><span class="en">Stop now cancels and force-closes every lingering client connection (abort_clients on Python 3.13) and waits at most 1.5 s for wait_closed: with two idle browser connections the stop takes 0.29 s (previously ≥15 s)</span></li>
+            <li><span class="zh">还原系统设置（PAC / 系统代理 / hosts / DNS / git）提前到停止流程最前面，且无论连接清理是否顺利都会执行，停止后再也不会留下指向已关闭端口的代理</span><span class="en">System restore (PAC / proxy / hosts / DNS / git) now happens first and always runs, so a stop never leaves a proxy pointing at a closed port</span></li>
+            <li><span class="zh">停止异常日志补全异常类型名；退出时等待停止的上限收紧到 8 秒</span><span class="en">Clearer stop error logs; exit now waits at most 8 s for stop</span></li>
+          </ul>
+        </article>
 
         <article class="release reveal">
           <div class="release-head">
