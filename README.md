@@ -7,10 +7,10 @@
 **让 GitHub 一路畅通。** 一个开源免费的 GitHub 加速器，<br>
 一颗住在桌面上的星灵小机器人，再加一套陪你专注的小工具。
 
-[![Version](https://img.shields.io/badge/version-0.1.2-5B6CF9?style=flat-square)](CHANGELOG.md)
+[![Version](https://img.shields.io/badge/version-0.1.3-5B6CF9?style=flat-square)](CHANGELOG.md)
 [![License](https://img.shields.io/badge/license-GPL--3.0-8C94FF?style=flat-square)](LICENSE)
 [![Platform](https://img.shields.io/badge/platform-Windows%20%7C%20macOS%20%7C%20Linux-FF7AD9?style=flat-square)](#下载)
-[![Python](https://img.shields.io/badge/Python-3.13-3776AB?style=flat-square&logo=python&logoColor=white)](v0.1.2/requirements.txt)
+[![Python](https://img.shields.io/badge/Python-3.13-3776AB?style=flat-square&logo=python&logoColor=white)](v0.1.3/requirements.txt)
 
 中文 · [English](README.en.md) · [官网](docs/index.html) · [更新日志](CHANGELOG.md) · [使用文档](docs/docs.html)
 
@@ -76,9 +76,9 @@
 ### 直接安装（Windows 10 / 11 x64）
 
 - 安装包（约 **29 MB**，普通用户权限即可安装，自动创建桌面图标与卸载项）：
-  **`Orbit-Setup-0.1.2-x64.exe`**
+  **`Orbit-Setup-0.1.3-x64.exe`**
 - 发布页：<https://github.com/ANIMfefvv/orbit/releases>
-- 本地构建产物位于 `v0.1.2/build/dist-installer/Orbit-Setup-0.1.2-x64.exe`（不随仓库提交，由 Releases 分发）。
+- 本地构建产物位于 `v0.1.3/build/dist-installer/Orbit-Setup-0.1.3-x64.exe`（不随仓库提交，由 Releases 分发）。
 
 ### macOS / Linux
 
@@ -92,7 +92,7 @@
 
 ```bash
 git clone https://github.com/ANIMfefvv/orbit.git
-cd orbit/v0.1.2
+cd orbit/v0.1.3
 
 python -m venv .venv
 # Windows
@@ -116,9 +116,9 @@ python -m orbit.core.selftest --online   # 联网自检：DNS / 测速 / 证书 
 
 | 平台 | 命令 | 产物 |
 | --- | --- | --- |
-| Windows | `powershell v0.1.2/build/build_windows.ps1` | `Orbit-Setup-0.1.2-x64.exe` + `dist/Orbit/Orbit.exe` |
-| macOS | `bash v0.1.2/build/build_macos.sh` | `orbit-0.1.2-macos-<arch>.zip` |
-| Linux | `bash v0.1.2/build/build_linux.sh` | `orbit-0.1.2-linux-<arch>.tar.gz` |
+| Windows | `powershell v0.1.3/build/build_windows.ps1` | `Orbit-Setup-0.1.3-x64.exe` + `dist/Orbit/Orbit.exe` |
+| macOS | `bash v0.1.3/build/build_macos.sh` | `orbit-0.1.3-macos-<arch>.zip` |
+| Linux | `bash v0.1.3/build/build_linux.sh` | `orbit-0.1.3-linux-<arch>.tar.gz` |
 
 Windows 打包需要 [Inno Setup 6](https://jrsoftware.org/isinfo.php)（脚本会自动查找安装位置）。首次构建前安装开发依赖：`pip install -r requirements-dev.txt`。
 
@@ -135,7 +135,7 @@ orbit/
 ├── docs/                         # 苹果风双语官网（GitHub Pages）
 │   ├── index.html  features.html  download.html  changelog.html  docs.html
 │   └── assets/{css,js,img}
-└── v0.1.2/                       # 每个版本一个文件夹
+└── v0.1.3/                       # 每个版本一个文件夹
     ├── run.py                    # 程序入口
     ├── requirements.txt / requirements-dev.txt
     ├── orbit/

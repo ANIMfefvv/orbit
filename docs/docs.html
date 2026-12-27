@@ -34,7 +34,7 @@
 
   <section class="section tight">
     <div class="container reveal">
-      <p class="eyebrow"><span class="zh">文档 · v0.1.2</span><span class="en">Documentation · v0.1.2</span></p>
+      <p class="eyebrow"><span class="zh">文档 · v0.1.3</span><span class="en">Documentation · v0.1.3</span></p>
       <h1 style="font-size: clamp(38px, 5vw, 56px);"><span class="zh">使用文档</span><span class="en">User guide</span></h1>
       <p class="lead" style="max-width:680px;"><span class="zh">从第一次点开到深入本机 API，你需要知道的都在这一页。</span><span class="en">From your very first click to the local API — everything you need is on this page.</span></p>
     </div>
@@ -102,7 +102,9 @@
         <h2 id="lines"><span class="zh">4 · 线路管理</span><span class="en">4 · Managing lines</span></h2>
         <p><span class="zh">「线路」页面列出所有自动发现节点和自定义线路。每条线路右侧显示状态（延迟毫秒 / 超时 / 未测速）、评分条与启停开关。</span><span class="en">The Lines page lists every auto-discovered node and custom line, each with a status (latency / timeout / untested), a score bar and a switch.</span></p>
         <ul>
-          <li><span class="zh">「自动」标签：由 Orbit 在启动或「立即测速」时自动发现的 CDN 节点。</span><span class="en">"Auto" tag: CDN nodes discovered on start or when you press Probe now.</span></li>
+          <li><span class="zh">「自动」标签：由 Orbit 在启动或「立即测速」时自动发现的 CDN 节点，最多保留 24 条最快的候选。</span><span class="en">"Auto" tag: CDN nodes discovered on start or when you press Probe now, keeping up to 24 fastest candidates.</span></li>
+          <li><span class="zh"><b>扩大搜索范围</b>：Orbit 会同时询问多个 DNS（多 DoH 公共解析 + 系统 DNS，结果取并集），并解析网页 / API / 下载 / 静态资源 / 包仓库等 18 个 GitHub 域名的出口 IP，候选数量比只问单一解析器多出数倍。</span><span class="en"><b>Wider search</b>: Orbit queries several DNS resolvers at once (public DoH + system DNS, union of all answers) and resolves 18 GitHub domains (web, API, downloads, assets, packages), yielding several times more candidates than a single resolver.</span></li>
+          <li><span class="zh"><b>深度搜索</b>：后台会读取 GitHub 官方公布的入口网段（api.github.com/meta），每个网段抽样测速，挑出最快的若干「官方入口」加入线路表；结果会缓存 12 小时，之后启动即可直接复用。加速中每 5 分钟自动再搜一轮，手动「立即测速」也会顺带触发（60 秒节流），全程后台进行、不阻塞界面。</span><span class="en"><b>Deep search</b>: in the background Orbit reads GitHub's official ingress ranges (api.github.com/meta), probes a sample of each subnet and adds the fastest "official ingress" nodes to the line list. Results are cached for 12 hours so the next launch reuses them right away; while accelerating it repeats every 5 minutes, and Probe now also triggers it (60 s throttle) — all in the background.</span></li>
           <li><span class="zh">「使用中」标签：当前加速正在使用的线路。</span><span class="en">"In use" tag: the line currently carrying your traffic.</span></li>
           <li><span class="zh">「添加线路」：支持 CDN IP、域名、SOCKS5、HTTP 代理四种类型；自定义线路可删除、可单独停用。</span><span class="en">Add line: CDN IP, domain, SOCKS5 or HTTP proxy; custom lines can be removed or disabled individually.</span></li>
           <li><span class="zh">「刷新线路间隔」（设置 → 常规）：默认每 30 秒重新测速一次，范围 10–600 秒。</span><span class="en">Probe interval (Settings → General): re-probes every 30 s by default, adjustable 10–600 s.</span></li>
@@ -143,7 +145,7 @@ curl -H "Authorization: Bearer $TOKEN" http://127.0.0.1:38458/pet</code></pre>
         <div class="callout"><span class="zh">API 只监听 127.0.0.1，外部网络无法访问；端口可在设置里查看（默认 38458）。</span><span class="en">The API binds 127.0.0.1 only — unreachable from the network. The port (default 38458) is shown in Settings.</span></div>
 
         <h2 id="data"><span class="zh">8 · 数据目录与日志</span><span class="en">8 · Data &amp; logs</span></h2>
-        <p><span class="zh">源码运行时数据在 <code>v0.1.2/orbit-data/</code>；安装版在程序目录旁的 <code>orbit-data/</code>（也可用环境变量 <code>ORBIT_HOME</code> 指定）。可在「设置 → 关于 → 打开日志目录」直接打开。</span><span class="en">From source, data lives in <code>v0.1.2/orbit-data/</code>; the installed app keeps it in <code>orbit-data/</code> beside the executable (override with the <code>ORBIT_HOME</code> environment variable). Open it from Settings → About → Open data folder.</span></p>
+        <p><span class="zh">源码运行时数据在 <code>v0.1.3/orbit-data/</code>；安装版在程序目录旁的 <code>orbit-data/</code>（也可用环境变量 <code>ORBIT_HOME</code> 指定）。可在「设置 → 关于 → 打开日志目录」直接打开。</span><span class="en">From source, data lives in <code>v0.1.3/orbit-data/</code>; the installed app keeps it in <code>orbit-data/</code> beside the executable (override with the <code>ORBIT_HOME</code> environment variable). Open it from Settings → About → Open data folder.</span></p>
         <div class="table-wrap">
           <table>
             <thead><tr><th><span class="zh">文件</span><span class="en">File</span></th><th><span class="zh">内容</span><span class="en">Contents</span></th></tr></thead>
@@ -162,7 +164,7 @@ curl -H "Authorization: Bearer $TOKEN" http://127.0.0.1:38458/pet</code></pre>
 ├── README.md / README.en.md / LICENSE / CHANGELOG.md
 ├── .github/workflows/build.yml      # 自检 + 三端构建 + Release 发布
 ├── docs/                            # 本官网（GitHub Pages）
-└── v0.1.2/                          # 每个版本一个文件夹
+└── v0.1.3/                          # 每个版本一个文件夹
     ├── run.py                       # 入口（python run.py [--hidden]）
     ├── requirements.txt / requirements-dev.txt
     ├── orbit/

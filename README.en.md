@@ -7,10 +7,10 @@
 **GitHub, at full speed.** A free, open-source GitHub accelerator,<br>
 a little star-spirit robot living on your desktop, and a set of calm focus tools.
 
-[![Version](https://img.shields.io/badge/version-0.1.2-5B6CF9?style=flat-square)](CHANGELOG.md)
+[![Version](https://img.shields.io/badge/version-0.1.3-5B6CF9?style=flat-square)](CHANGELOG.md)
 [![License](https://img.shields.io/badge/license-GPL--3.0-8C94FF?style=flat-square)](LICENSE)
 [![Platform](https://img.shields.io/badge/platform-Windows%20%7C%20macOS%20%7C%20Linux-FF7AD9?style=flat-square)](#download)
-[![Python](https://img.shields.io/badge/Python-3.13-3776AB?style=flat-square&logo=python&logoColor=white)](v0.1.2/requirements.txt)
+[![Python](https://img.shields.io/badge/Python-3.13-3776AB?style=flat-square&logo=python&logoColor=white)](v0.1.3/requirements.txt)
 
 English · [中文](README.md) · [Website](docs/index.html) · [Changelog](CHANGELOG.md) · [Docs](docs/docs.html)
 
@@ -76,9 +76,9 @@ More screenshots and feature details live on the website: [docs/index.html](docs
 ### Windows 10 / 11 x64 installer
 
 - Installer (~**29 MB**, per-user install, desktop icon and uninstall entry included):
-  **`Orbit-Setup-0.1.2-x64.exe`**
+  **`Orbit-Setup-0.1.3-x64.exe`**
 - Releases page: <https://github.com/ANIMfefvv/orbit/releases>
-- The local build lands in `v0.1.2/build/dist-installer/Orbit-Setup-0.1.2-x64.exe` (not committed; distributed via Releases).
+- The local build lands in `v0.1.3/build/dist-installer/Orbit-Setup-0.1.3-x64.exe` (not committed; distributed via Releases).
 
 ### macOS / Linux
 
@@ -92,7 +92,7 @@ Requires **Python 3.11+** (3.13 recommended) and Git.
 
 ```bash
 git clone https://github.com/ANIMfefvv/orbit.git
-cd orbit/v0.1.2
+cd orbit/v0.1.3
 
 python -m venv .venv
 # Windows
@@ -116,9 +116,9 @@ python -m orbit.core.selftest --online   # online self-test: DNS / probing / cer
 
 | Platform | Command | Output |
 | --- | --- | --- |
-| Windows | `powershell v0.1.2/build/build_windows.ps1` | `Orbit-Setup-0.1.2-x64.exe` + `dist/Orbit/Orbit.exe` |
-| macOS | `bash v0.1.2/build/build_macos.sh` | `orbit-0.1.2-macos-<arch>.zip` |
-| Linux | `bash v0.1.2/build/build_linux.sh` | `orbit-0.1.2-linux-<arch>.tar.gz` |
+| Windows | `powershell v0.1.3/build/build_windows.ps1` | `Orbit-Setup-0.1.3-x64.exe` + `dist/Orbit/Orbit.exe` |
+| macOS | `bash v0.1.3/build/build_macos.sh` | `orbit-0.1.3-macos-<arch>.zip` |
+| Linux | `bash v0.1.3/build/build_linux.sh` | `orbit-0.1.3-linux-<arch>.tar.gz` |
 
 Windows building needs [Inno Setup 6](https://jrsoftware.org/isinfo.php) (located automatically). Install dev dependencies first: `pip install -r requirements-dev.txt`.
 
@@ -135,7 +135,7 @@ orbit/
 ├── docs/                         # Apple-style bilingual website (GitHub Pages)
 │   ├── index.html  features.html  download.html  changelog.html  docs.html
 │   └── assets/{css,js,img}
-└── v0.1.2/                       # One folder per release
+└── v0.1.3/                       # One folder per release
     ├── run.py                    # Entry point
     ├── requirements.txt / requirements-dev.txt
     ├── orbit/

@@ -4,6 +4,22 @@
 格式参考 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/)，版本号遵循 [语义化版本](https://semver.org/lang/zh-CN/)。
 每个版本对应仓库中的一个文件夹与一个 Git 标签（如 `v0.1.0`）。
 
+## [0.1.3] — 2026-12-27
+
+线路搜索能力升级：不再只问一个 DNS，也不再只盯着 6 个域名。目录为 `v0.1.3/`。
+
+### 新增 Added
+
+- **多 DNS 并集发现**：自动发现同时询问多个 DoH（doh.pub、AliDNS、Google、Cloudflare）、用户配置的 DNS 与系统 DNS，把所有解析答案合并去重，不再「谁先返回就只用谁」；不可达的服务器会被自动跳过，不拖慢启动。
+- **来源域名扩展**：从 6 个扩展到 18 个 GitHub 域名，覆盖网页、API、下载（codeload / objects / release-assets）、静态资源（githubassets / avatars / camo）、Gist、图片 / 媒体、GitHub Releases / Registry / 容器包等，每条线路对应它真实解析到的域名。
+- **GitHub 官方入口池深度搜索**：后台读取 `api.github.com/meta` 公布的 IPv4 网段，每个网段抽样做 TCP + TLS 测速，挑出最快的 12 条「官方入口」加入线路表；结果缓存在 `orbit-data/line_pool.json`（12 小时有效），下次启动直接复用。加速启动后 1.5 秒自动触发一次，运行中每 5 分钟自动再搜一轮，手动「立即测速」也会顺带触发（60 秒节流），全程后台进行，不阻塞界面。
+- **自动线路容量提升**：自动候选从最多 14 条提升到 24 条，先全部测速再按「是否达标 → 可用 → 评分 → 延迟」排序保留最优的 24 条。
+
+### 变更 Changed
+
+- 版本目录 `v0.1.3/`；CI 工作流与文档站点同步指向 0.1.3。
+- 实测本机：快速发现候选从 7 条增加到 20 条，深度搜索 9 秒左右探测约 170 个官方入口，找出过 145 ms 的 github.com 入口（≤150 ms 达标），并确认这些入口实际返回 HTTP 200。
+
 ## [0.1.2] — 2026-12-27
 
 体验打磨：彻底消除启动时的黑框闪窗与多余弹窗，做「无感」启动；同时修复首页累计用量长数值被省略的小问题。目录为 `v0.1.2/`。
@@ -96,6 +112,7 @@
 - 安装向导界面仅有英文（本项目使用的 Inno Setup 未自带简体中文语言文件）。
 - 安装包与绿色版暂未做代码签名，首次运行时 Windows SmartScreen 可能提示未知发布者。
 
+[0.1.3]: https://github.com/ANIMfefvv/orbit/releases/tag/v0.1.3
 [0.1.2]: https://github.com/ANIMfefvv/orbit/releases/tag/v0.1.2
 [0.1.1]: https://github.com/ANIMfefvv/orbit/releases/tag/v0.1.1
 [0.1.0]: https://github.com/ANIMfefvv/orbit/releases/tag/v0.1.0
