@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
-# Orbit 轨道 v0.1.5 · macOS 打包脚本（在 v0.1.5 目录下运行）
-# 产物：build/dist/Orbit.app 与 build/dist-installer/orbit-0.1.5-macos-<arch>.zip
+# Orbit 轨道 v0.1.6 · macOS 打包脚本（在 v0.1.6 目录下运行）
+# 产物：build/dist/Orbit.app 与 build/dist-installer/orbit-0.1.6-macos-<arch>.zip
 set -euo pipefail
 cd "$(dirname "$0")/.."
 ROOT="$(pwd)"
@@ -37,7 +37,7 @@ echo "[3/4] PyInstaller 打包 .app ..."
 echo "[4/4] 压缩为 zip ..."
 mkdir -p "$BUILD/dist-installer"
 ARCH="$(uname -m)"
-OUT="$BUILD/dist-installer/orbit-0.1.5-macos-${ARCH}.zip"
+OUT="$BUILD/dist-installer/orbit-0.1.6-macos-${ARCH}.zip"
 ( cd "$BUILD/dist" && ditto -c -k --sequesterRsrc --keepParent "Orbit.app" "$OUT" 2>/dev/null || zip -qry "$OUT" "Orbit.app" )
 rm -rf "$BUILD/work" "$BUILD/Orbit.icns"
 echo "完成：$OUT"

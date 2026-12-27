@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
-# Orbit 轨道 v0.1.5 · Linux 打包脚本（在 v0.1.5 目录下运行）
-# 产物：build/dist/Orbit/Orbit 与 build/dist-installer/orbit-0.1.5-linux-<arch>.tar.gz
+# Orbit 轨道 v0.1.6 · Linux 打包脚本（在 v0.1.6 目录下运行）
+# 产物：build/dist/Orbit/Orbit 与 build/dist-installer/orbit-0.1.6-linux-<arch>.tar.gz
 set -euo pipefail
 cd "$(dirname "$0")/.."
 ROOT="$(pwd)"
@@ -41,7 +41,7 @@ chmod +x "$BUILD/dist/Orbit/install-desktop.sh"
 echo "[3/3] 打包 tar.gz ..."
 mkdir -p "$BUILD/dist-installer"
 ARCH="$(uname -m)"
-OUT="$BUILD/dist-installer/orbit-0.1.5-linux-${ARCH}.tar.gz"
+OUT="$BUILD/dist-installer/orbit-0.1.6-linux-${ARCH}.tar.gz"
 tar -C "$BUILD/dist" -czf "$OUT" Orbit
 rm -rf "$BUILD/work"
 echo "完成：$OUT"

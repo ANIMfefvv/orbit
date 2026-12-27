@@ -62,6 +62,7 @@ jobs:
       - uses: actions/upload-artifact@v4
         with:
           name: Orbit-0.1.6-windows-x64
+          if-no-files-found: error
           path: |
             v0.1.6/build/dist-installer/Orbit-Setup-*.exe
             v0.1.6/build/dist-installer/Orbit-0.1.6-windows-x64-portable.zip
@@ -87,6 +88,7 @@ jobs:
       - uses: actions/upload-artifact@v4
         with:
           name: Orbit-0.1.6-macos
+          if-no-files-found: error
           path: v0.1.6/build/dist-installer/orbit-0.1.6-macos-*.zip
 
   build-linux:
@@ -110,6 +112,7 @@ jobs:
       - uses: actions/upload-artifact@v4
         with:
           name: Orbit-0.1.6-linux-x64
+          if-no-files-found: error
           path: v0.1.6/build/dist-installer/orbit-0.1.6-linux-*.tar.gz
 
   release:
